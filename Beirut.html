@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Case Study: The Missing Clues – Beirut 2020</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#16181a;--pn:#202428;--ln:#3a4046;--tx:#e8e6df;--mu:#9aa1a6;--ye:#f2b705;--rd:#d63a2f;--gr:#2f9e5b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:15px/1.4 Barlow,Segoe UI,Arial,sans-serif;overflow:hidden;user-select:none}
+.top{background:repeating-linear-gradient(-45deg,var(--ye) 0 14px,#111 14px 28px);padding:4px 0}.top>div{background:var(--bg);padding:5px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cn{font:700 12px "Barlow Condensed",Arial;letter-spacing:2px;text-transform:uppercase;color:var(--ye)}h1{margin:0;font:700 22px "Barlow Condensed",Arial;text-transform:uppercase}
+button,a.b{font:inherit;background:var(--pn);color:var(--tx);border:1px solid var(--ln);padding:8px 14px;border-radius:6px;cursor:pointer;text-decoration:none;touch-action:manipulation}button:hover{border-color:var(--ye)}button.y{background:var(--ye);color:#111;font-weight:700}
+#hud{display:flex;gap:8px;align-items:center;padding:6px 10px;flex-wrap:wrap}.st{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ye);padding:2px 10px;font-weight:600}
+#pb{flex:1 1 120px;height:12px;background:#000;border:1px solid var(--ln);border-radius:6px;overflow:hidden}#pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gr),var(--ye));transition:width .8s}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px}
+#stage{position:relative;width:min(100%,calc((100vh - 230px)*2));aspect-ratio:2/1;border-radius:10px;overflow:hidden;border:2px solid var(--ln);container-type:inline-size;background:#bfe6ff}
+#world{position:absolute;top:0;left:0;width:300cqw;height:100%;will-change:transform}#world.rew{filter:sepia(.5) hue-rotate(160deg) saturate(1.3)}
+#world>*{position:absolute}.o{transform:translateX(-50%);cursor:pointer;text-align:center;line-height:1}
+.o small{display:block;font:700 11px Barlow;background:#000b;color:#fff;border-radius:4px;padding:1px 6px;margin-top:3px;white-space:nowrap}
+.gl{animation:gl 1.6s ease-in-out infinite alternate}@keyframes gl{from{filter:drop-shadow(0 0 4px #ffe066)}to{filter:drop-shadow(0 0 14px #fff) drop-shadow(0 0 20px #ffc400)}}.dn{opacity:.5;animation:none}
+.yr{font:700 5cqw "Barlow Condensed";color:#fff;text-shadow:0 2px 0 #0006;transform:translateX(-50%);white-space:nowrap}
+.wave{background:repeating-radial-gradient(circle at 10px 100%,#fff4 0 3px,#0000 3px 20px);background-size:40px 12px;animation:wv 3s linear infinite}@keyframes wv{to{background-position:40px 0}}
+.crane{transform-origin:20% 90%;animation:cr 12s ease-in-out infinite alternate}@keyframes cr{to{transform:rotate(4deg)}}
+#pl{position:absolute;bottom:14%;width:9cqw;height:18cqw;transform:translateX(-50%);z-index:5;pointer-events:none}
+#hint{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#000b;padding:3px 12px;border-radius:12px;font-weight:600;font-size:13px;z-index:6;text-align:center;max-width:94%}
+#ctl{display:flex;justify-content:center;gap:8px;padding:8px;flex-wrap:wrap}#ctl button{font-size:18px;min-width:54px}
+#md{position:fixed;inset:0;background:#000c;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:14px;z-index:20}#md.on{display:flex}
+#mb{background:var(--pn);border:1px solid var(--ye);border-radius:10px;max-width:740px;width:100%;padding:16px;animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+#mb h2{margin:0 0 6px;font:700 26px "Barlow Condensed";color:var(--ye);text-transform:uppercase}.sub{color:var(--mu);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cd{background:#181a1c;border-left:4px solid var(--ye);padding:6px 10px;margin:6px 0;animation:sl .5s}.cd.f{border-color:var(--gr)}.cd.u{border-color:var(--rd)}@keyframes sl{from{transform:translateX(60px);opacity:0}}
+.g{display:grid;gap:8px}.g button{text-align:left}.ok{border-color:var(--gr)!important;background:#12301f!important}.bad{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(hover:hover) and (pointer:fine){#ctl .t{display:none}}@media(prefers-reduced-motion:reduce){.wave,.crane,.gl{animation:none}}
+</style></head><body>
+<div class="top"><div><span><span class="cn">Case Study</span><h1>The Missing Clues &ndash; Beirut 2020</h1></span><span style="margin-left:auto"><a class="b" href="index.html">&#8962; Home</a> <a class="b" href="case_studies.html">&#9776; Case Studies</a></span></div></div>
+<div id="hud"><span class="st" id="ph"></span><div id="pb"><i></i></div><span class="st" id="cl"></span><span class="st" id="sc"></span><button id="ps">&#10074;&#10074; Pause</button></div>
+<div id="wrap"><div id="stage"><div id="world"></div><div id="hint"></div></div></div>
+<div id="ctl"><button class="t" id="bl">&#9664;</button><button class="t" id="br">&#9654;</button><button class="y" id="bi">&#9995; Interact (E)</button><button id="bn">&#128211; Notebook</button></div>
+<div id="md"><div id="mb"></div></div>
+<script>
+const $=i=>document.getElementById(i);
+/* ---- the engineer: same drawing and walk motion as the sugar game ---- */
+const cv=document.createElement("canvas");cv.width=200;cv.height=400;const c=cv.getContext("2d");
+function man(dir,sw,bob,t){c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,100,200);c.translate(50,196);c.scale(dir,1);c.lineCap="round";
+c.fillStyle="#0006";c.beginPath();c.ellipse(0,0,30,9,0,0,7);c.fill();
+c.strokeStyle="#27344d";c.lineWidth=15;c.beginPath();c.moveTo(-9,-62);c.lineTo(-9+sw,-12);c.moveTo(9,-62);c.lineTo(9-sw,-12);c.stroke();
+c.fillStyle="#3b2a1a";c.fillRect(-20+sw,-14,26,14);c.fillRect(-6-sw,-14,26,14);c.fillStyle="#9aa1a6";c.fillRect(-2+sw,-14,8,14);c.fillRect(12-sw,-14,8,14);
+c.translate(0,-bob);c.fillStyle="#3a6ea5";c.fillRect(-24,-130,48,72);c.fillStyle="#ff7a1a";c.fillRect(-20,-130,40,72);c.fillStyle="#e8e84a";c.fillRect(-20,-110,40,7);c.fillRect(-20,-92,40,7);
+c.strokeStyle="#3a6ea5";c.lineWidth=11;c.beginPath();c.moveTo(-24,-120);c.lineTo(-29-sw*.7,-78);c.moveTo(24,-120);c.lineTo(29+sw*.7,-78);c.stroke();
+c.fillStyle="#d9a21b";c.beginPath();c.arc(-29-sw*.7,-74,7,0,7);c.arc(29+sw*.7,-74,7,0,7);c.fill();
+c.fillStyle="#e0b08a";c.beginPath();c.arc(0,-152,20,0,7);c.fill();
+const bl=t%260<8?.15:1;c.fillStyle="#111";c.beginPath();c.ellipse(7,-150,2.5,2.5*bl,0,0,7);c.ellipse(-3,-150,2.5,2.5*bl,0,0,7);c.fill();
+c.fillStyle="#8fd3ff99";c.fillRect(-8,-156,22,8);c.strokeStyle="#222";c.lineWidth=1.5;c.strokeRect(-8,-156,22,8);
+c.fillStyle="#fff";c.beginPath();c.arc(0,-158,23,Math.PI,0);c.fill();c.fillRect(-27,-160,54,6);c.fillStyle="#c9c9c9";c.fillRect(-3,-182,6,22)}
+/* ---- content: five stations = Where / What / How / Who / When ---- */
+const ST=[
+{x:22,e:"📍",s:9,l:"Port gate",y:"WHERE",t:"Beirut Port, Lebanon, on the Mediterranean coast and right beside the city.",f:"A hazardous cargo ended up in a busy, populated port.",ct:["Assess the risk of storing hazards next to a city","Paint the gate","Add one more crane"]},
+{x:98,e:"🛍️",s:9,l:"Cargo sacks",y:"WHAT",yr:"2013",t:"About 2,750 tonnes of ammonium nitrate, a fertilizer chemical and an oxidizer, arrived on the ship MV Rhosus in 2013.",q:1,f:"The cargo stayed in port instead of being removed.",ct:["Re-export or safely dispose of it quickly","Wait and see","Move it closer to town"]},
+{x:170,e:"🏭",s:12,l:"Warehouse 12",y:"HOW",yr:"2014",t:"From 2014 the cargo was stored in Warehouse 12 for about six years, near grain silos and homes. Reports describe weak safety controls.",f:"An oxidizer sat for years with weak protection.",ct:["Segregate it, inspect it and add fire protection","Stack more goods around it","Close the warehouse door"]},
+{x:232,e:"📨",s:9,l:"Letters",y:"WHO",yr:"2014–2020",t:"Officials in several institutions (customs, security, the judiciary) sent letters and warnings. Many people were involved, yet no decisive action removed the cargo.",f:"Warnings were sent, but no one owned the decision to act.",ct:["Give one owner the duty to act on every warning","File the letters","Send one more letter"]},
+{x:285,e:"🕕",s:9,l:"6:08 pm",y:"WHEN",yr:"4 Aug 2020",t:"4 August 2020, about 6:08 pm: a fire in the warehouse, then a massive explosion. More than 200 people died and thousands were injured.",f:"Nearby people had no emergency plan.",ct:["Tested emergency plan shared with neighbours","Hope for the best","Ignore the alarm"]}];
+const SK=[["Ammonium nitrate: oxidizer that can intensify fires and explode under some conditions",1],["Sugar: harmless, no precautions",0],["Cement: only a dust nuisance",0]];
+/* ---- state ---- */
+let S,px,vx,ph,dir,tg,pend,paused,locked,t=0,cam=0,rew;
+const keys={},hint=s=>$("hint").textContent=s;
+function start(){S={cl:[],pts:0,ctl:[]};rew=0;px=8;vx=0;ph=0;dir=1;tg=null;pend=null;locked=false;build();hud();hint("Walk right through time. Move with ◀ ▶ or arrow keys; press E near glowing objects.")}
+function build(){const w=$("world");w.className="";let h=`<div style="inset:0;background:linear-gradient(90deg,#bfe6ff 0,#cfeeff 35%,#ffe2ad 70%,#ff9a5a 100%)"></div><div style="left:0;right:0;top:52%;bottom:0;background:#1f7fb5"></div><div class="wave" style="left:0;right:0;top:52%;height:12px"></div><div style="left:0;right:0;bottom:0;height:30%;background:#8d9399"></div><div style="left:0;right:0;bottom:29%;height:3%;background:repeating-linear-gradient(90deg,#f2b705 0 20px,#111 20px 40px)"></div>`;
+h+=`<div class="o crane" style="left:12cqw;bottom:30%;font-size:14cqw;cursor:default">🏗️</div><div class="o" style="left:62cqw;bottom:36%;font-size:14cqw;cursor:default">🚢</div><div class="o" style="left:130cqw;bottom:31%;font-size:7cqw;cursor:default">📦📦</div>`;
+ST.forEach((s,i)=>{if(s.yr)h+=`<div class="yr" style="left:${s.x}cqw;top:6%">${s.yr}</div>`;h+=`<div class="o gl" id="o${i}" style="left:${s.x}cqw;bottom:17%;font-size:${s.s}cqw" onclick="go(${i})">${s.e}<small>${s.l}</small></div>`});
+w.innerHTML=h+`<canvas id="pl" width="200" height="400"></canvas>`}
+function hud(){$("ph").textContent=rew?"⏪ Rewind: fix the story":"▶ Investigate 2013 → 2020";$("cl").textContent="🔎 "+S.cl.length+"/5";$("sc").textContent="⭐ "+S.pts;$("pb").firstChild.style.width=(S.cl.length*10+S.ctl.length*10)+"%"}
+function M(h){$("mb").innerHTML=h;$("md").classList.add("on");locked=true}function X(){$("md").classList.remove("on");locked=false}
+/* ---- interactions ---- */
+function go(i){if(!paused&&!locked){tg=ST[i].x;pend=i}}
+function near(){let b=-1,d=99;ST.forEach((s,i)=>{const k=Math.abs(s.x-px);if(k<d){d=k;b=i}});return d<12?b:-1}
+function interact(){if(paused||locked)return;const i=near();if(i<0)return hint("Walk closer to a glowing object, then press E.");rew?control(i):clue(i)}
+function clue(i){const s=ST[i],has=S.cl.includes(i);M(`<h2>${s.y}?</h2><p>${s.t}</p><div class="row">${has?`<button class="y" onclick="X()">OK</button>`:s.q?`<button class="y" onclick="quiz()">Inspect the sacks ▶</button>`:`<button class="y" onclick="take(${i})">Collect clue +10</button>`}</div>`)}
+function quiz(){M(`<h2>What is in the sacks?</h2><p class="sub">Read the hazard label and choose.</p><div class="g">${SK.map((k,j)=>`<button id="k${j}" onclick="ans(${k[1]},${j})">${k[0]}</button>`).join("")}</div>`)}
+function ans(ok,j){if(ok){$("k"+j).classList.add("ok");S.pts+=20;setTimeout(()=>take(1),700)}else{$("k"+j).classList.add("bad");setTimeout(()=>$("k"+j).classList.remove("bad"),350)}}
+function take(i){if(!S.cl.includes(i)){S.cl.push(i);S.pts+=10;$("o"+i).classList.add("dn")}X();hud();if(S.cl.length==5)setTimeout(()=>M(`<h2>⏪ Rewind time</h2><p>You found all five clues. Now walk back through the timeline. At each station choose the safety control that could have changed the story.</p><div class="row"><button class="y" onclick="X();rewind()">Start rewind</button></div>`),500)}
+function rewind(){rew=1;$("world").className="rew";ST.forEach((s,i)=>{const o=$("o"+i);o.classList.remove("dn");o.firstChild.nodeValue="🛡️"});hud();hint("Walk back to each station and press E to choose the right control.")}
+function control(i){const s=ST[i];if(S.ctl.includes(i))return hint("Already fixed.");const o=[0,1,2].sort(()=>Math.random()-.5);
+ M(`<h2>${s.y}: what went wrong?</h2><div class="cd u">${s.f}</div><p>Which control would have helped?</p><div class="g">${o.map(j=>`<button id="c${j}" onclick="pick(${i},${j})">${s.ct[j]}</button>`).join("")}</div>`)}
+function pick(i,j){if(!j){$("c0").classList.add("ok");S.ctl.push(i);S.pts+=20;$("o"+i).firstChild.nodeValue="✅";hud();setTimeout(()=>{X();if(S.ctl.length==5)fin()},800)}else{$("c"+j).classList.add("bad");setTimeout(()=>$("c"+j).classList.remove("bad"),350)}}
+function fin(){S.pts+=50;hud();M(`<h2>INVESTIGATION COMPLETE!</h2><p class="sub">Score ${S.pts} · 5 clues · 5 controls</p><div class="cd"><b>Where:</b> Beirut Port, Lebanon (Warehouse 12) &nbsp; <b>When:</b> 4 August 2020</div><div class="cd"><b>Material:</b> Ammonium nitrate, about 2,750 tonnes</div><div class="cd"><b>Timeline:</b> 2013 ship arrives → 2014 stored in Warehouse 12 → 2014–2020 warnings → 4 Aug 2020 fire and explosion</div><div class="cd f"><b>Documented facts:</b> the cargo, the date and place, and the loss of more than 200 lives.</div><div class="cd"><b>Investigative findings:</b> years of storage in a populated area, warnings that did not lead to removal, weak oversight and inspection.</div><div class="cd u"><b>Unresolved:</b> the exact ignition cause and individual legal responsibility are not conclusively established.</div><div class="cd f"><b>Lessons for safety engineers:</b> know your materials, limit storage time, give warnings a clear owner, inspect and segregate, and plan emergencies with the community.</div><p><i>Disasters are rarely the result of one isolated failure. Effective safety management, proper storage, inspection, communication, and emergency planning can help prevent catastrophic events.</i></p><div class="row"><button class="y" onclick="X();start()">↺ Restart</button><button onclick="X()">Close</button></div>`)}
+function notebook(){M(`<h2>Notebook</h2>${S.cl.length?S.cl.map(i=>`<div class="cd"><b>${ST[i].y}</b> ${ST[i].t}</div>`).join(""):'<p class="sub">No clues yet.</p>'}<div class="row"><button class="y" onclick="X()">Close</button><button onclick="if(confirm('Restart the game?')){X();start()}">↺ Restart</button></div>`)}
+/* ---- input + loop (smooth velocity, sine leg swing, same as sugar game) ---- */
+addEventListener("keydown",e=>{keys[e.key]=1;if(!e.repeat&&(e.key=="e"||e.key=="E"))interact();if(e.key=="Escape")X();if(e.key.startsWith("Arrow")){tg=null;e.preventDefault()}});addEventListener("keyup",e=>keys[e.key]=0);
+const hold=(id,k)=>{const b=$(id);b.onpointerdown=e=>{keys[k]=1;tg=null};["pointerup","pointerleave","pointercancel"].forEach(v=>b.addEventListener(v,()=>keys[k]=0))};hold("bl","ArrowLeft");hold("br","ArrowRight");
+$("bi").onclick=interact;$("bn").onclick=notebook;$("ps").onclick=()=>{paused=!paused;$("ps").innerHTML=paused?"▶ Resume":"❚❚ Pause";hint(paused?"Paused":"")};
+function loop(){t++;if(!paused&&!locked){let d=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);
+ if(!d&&tg!=null){const k=tg-px;if(Math.abs(k)<3){tg=null;if(pend!=null){const i=pend;pend=null;rew?control(i):clue(i)}}else d=Math.sign(k)}
+ vx+=(d*.8-vx)*.2;const mv=Math.abs(vx)>.06;if(mv){px=Math.max(4,Math.min(296,px+vx));ph+=Math.abs(vx)*.25;if(Math.abs(vx)>.05)dir=vx>0?1:-1}
+ cam+=(Math.max(0,Math.min(200,px-50))-cam)*.1;$("world").style.transform=`translateX(${-cam}cqw)`;
+ const p=$("pl");p.style.left=px+"cqw";const x=p.getContext("2d");man(dir,mv?Math.sin(ph*6)*12:0,mv?Math.abs(Math.sin(ph*6))*3:Math.sin(t*.05),t);x.clearRect(0,0,200,400);x.drawImage(cv,0,0)}
+ requestAnimationFrame(loop)}
+start();loop();
+</script></body></html>

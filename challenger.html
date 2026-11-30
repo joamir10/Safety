@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Case Study: O-Ring Rescue – Stop the Launch!</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#16181a;--pn:#202428;--ln:#3a4046;--tx:#e8e6df;--mu:#9aa1a6;--ye:#f2b705;--rd:#d63a2f;--gr:#2f9e5b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:15px/1.4 Barlow,Segoe UI,Arial,sans-serif;overflow:hidden;user-select:none}
+.top{background:repeating-linear-gradient(-45deg,var(--ye) 0 14px,#111 14px 28px);padding:4px 0}.top>div{background:var(--bg);padding:5px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cn{font:700 12px "Barlow Condensed",Arial;letter-spacing:2px;text-transform:uppercase;color:var(--ye)}h1{margin:0;font:700 22px "Barlow Condensed",Arial;text-transform:uppercase}
+button,a.b{font:inherit;background:var(--pn);color:var(--tx);border:1px solid var(--ln);padding:8px 14px;border-radius:6px;cursor:pointer;text-decoration:none;touch-action:manipulation}button:hover{border-color:var(--ye)}button.y{background:var(--ye);color:#111;font-weight:700}
+#hud{display:flex;gap:8px;align-items:center;padding:6px 10px;flex-wrap:wrap}.st{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ye);padding:2px 10px;font-weight:600}
+.step{flex:1 1 150px;background:#000;border:1px solid var(--ln);border-radius:6px;padding:3px 8px;font:700 13px "Barlow Condensed";letter-spacing:1px;color:var(--mu)}.step.on{color:#111;background:var(--ye)}.step.dn{color:#fff;background:var(--gr)}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px}
+#stage{position:relative;width:min(100%,calc((100vh - 220px)*1.8));aspect-ratio:9/5;border:2px solid var(--ln);border-radius:10px;overflow:hidden;background:#000}
+canvas{width:100%;height:100%;display:block}
+#hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#000b;padding:3px 12px;border-radius:12px;font-weight:600;font-size:13px;text-align:center;max-width:94%}#hint:empty{display:none}
+#ov{position:absolute;inset:0;background:#1b2430f2;overflow:auto;padding:10px;display:none;animation:in .4s}#ov.on{display:block}@keyframes in{from{opacity:0}}
+.in{max-width:680px;margin:0 auto}h2{margin:0 0 4px;font:700 26px "Barlow Condensed";color:var(--ye);text-transform:uppercase}.sub{color:var(--mu);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.cd{background:#181a1c;border-left:4px solid var(--ye);padding:6px 10px;margin:6px 0}.cd.f{border-color:var(--gr)}.cd.u{border-color:var(--rd)}
+svg{width:100%;display:block;touch-action:none}
+#ctl{display:flex;justify-content:center;gap:8px;padding:8px;flex-wrap:wrap}#ctl button{font-size:18px;min-width:54px}
+input[type=range]{width:100%;accent-color:var(--ye)}.tk{display:flex;justify-content:space-between;font-weight:700}
+.big{font:700 28px "Barlow Condensed";padding:14px 30px;border:0;color:#fff;flex:1}.go{background:var(--gr)}.ng{background:var(--rd)}
+.pad{position:relative;overflow:hidden;border-radius:8px}.sn{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;animation:fa linear infinite}@keyframes fa{to{transform:translateY(340px)}}
+.bk{animation:bk 1s steps(2) infinite}@keyframes bk{50%{opacity:.15}}
+@media(hover:hover) and (pointer:fine){#ctl .t{display:none}}@media(prefers-reduced-motion:reduce){.sn,.bk{animation:none}}
+</style></head><body>
+<div class="top"><div><span><span class="cn">Case Study</span><h1>O-Ring Rescue &ndash; Stop the Launch!</h1></span><span style="margin-left:auto"><a class="b" href="index.html">&#8962; Home</a> <a class="b" href="case_studies.html">&#9776; Case Studies</a></span></div></div>
+<div id="hud"><span class="step" id="s1">1 · BUILD THE SEAL</span><span class="step" id="s2">2 · TEST THE SEAL</span><span class="step" id="s3">3 · MAKE THE DECISION</span><span class="st" id="sc"></span><span class="st" id="tm"></span><button id="rs">&#8634; Restart</button></div>
+<div id="wrap"><div id="stage"><canvas id="cv" width="900" height="500"></canvas><div id="hint"></div><div id="ov"><div class="in" id="oc"></div></div></div></div>
+<div id="ctl"><button class="t" id="bl">&#9664;</button><button class="t" id="br">&#9654;</button><button class="t" id="bj">&#9650; Jump</button><button class="y" id="bi">&#9995; Interact (E)</button></div>
+<script>
+const $=i=>document.getElementById(i),cv=$("cv"),c=cv.getContext("2d"),W=900,H=500,WW=1800,GY=440;
+let mode,S,P,cam,keys={},inv,t=0,items,startT,endT,cdT,lab,asmDone;
+const PLAT=[[280,350,130],[510,300,130],[760,340,130],[1010,290,130],[1260,340,130],[1470,300,130]];
+const SPK=[420,1150,1560],BAR=[{x:700,a:640,b:900,d:1},{x:1350,a:1300,b:1500,d:1}],STN=1700;
+/* ---- the engineer (same drawing and walk motion as the sugar game) ---- */
+function man(x,y,s,dir,sw,bob){c.save();c.translate(x,y);c.scale(s*dir,s);c.lineCap="round";c.fillStyle="#0006";c.beginPath();c.ellipse(0,0,30,9,0,0,7);c.fill();
+c.strokeStyle="#27344d";c.lineWidth=15;c.beginPath();c.moveTo(-9,-62);c.lineTo(-9+sw,-12);c.moveTo(9,-62);c.lineTo(9-sw,-12);c.stroke();
+c.fillStyle="#3b2a1a";c.fillRect(-20+sw,-14,26,14);c.fillRect(-6-sw,-14,26,14);c.fillStyle="#9aa1a6";c.fillRect(-2+sw,-14,8,14);c.fillRect(12-sw,-14,8,14);
+c.translate(0,-bob);c.fillStyle="#3a6ea5";c.fillRect(-24,-130,48,72);c.fillStyle="#ff7a1a";c.fillRect(-20,-130,40,72);c.fillStyle="#e8e84a";c.fillRect(-20,-110,40,7);c.fillRect(-20,-92,40,7);
+c.strokeStyle="#3a6ea5";c.lineWidth=11;c.beginPath();c.moveTo(-24,-120);c.lineTo(-29-sw*.7,-78);c.moveTo(24,-120);c.lineTo(29+sw*.7,-78);c.stroke();
+c.fillStyle="#d9a21b";c.beginPath();c.arc(-29-sw*.7,-74,7,0,7);c.arc(29+sw*.7,-74,7,0,7);c.fill();c.fillStyle="#e0b08a";c.beginPath();c.arc(0,-152,20,0,7);c.fill();
+const bl=t%260<8?.15:1;c.fillStyle="#111";c.beginPath();c.ellipse(7,-150,2.5,2.5*bl,0,0,7);c.ellipse(-3,-150,2.5,2.5*bl,0,0,7);c.fill();
+c.fillStyle="#8fd3ff99";c.fillRect(-8,-156,22,8);c.strokeStyle="#222";c.lineWidth=1.5;c.strokeRect(-8,-156,22,8);
+c.fillStyle="#fff";c.beginPath();c.arc(0,-158,23,Math.PI,0);c.fill();c.fillRect(-27,-160,54,6);c.fillStyle="#c9c9c9";c.fillRect(-3,-182,6,22);c.restore()}
+/* ---- game state ---- */
+function start(){S={sc:0,m:1};P={x:60,y:GY,vx:0,vy:0,g:1,dir:1,ph:0};cam=0;inv=0;items=[{x:345,y:320,k:"O-ring part"},{x:575,y:270,k:"O-ring part"},{x:825,y:310,k:"Assembly tool"},{x:1075,y:260,k:"O-ring part"}].map(i=>({...i,got:0}));
+ BAR.forEach(b=>b.x=b.a);startT=performance.now();endT=0;clearInterval(cdT);mode="play";$("ov").classList.remove("on");hud();hint("Move ◀ ▶, jump with Space, collect 3 O-ring parts + the tool, then reach the assembly station (E).")}
+const hint=s=>$("hint").textContent=s;
+function hud(){["s1","s2","s3"].forEach((id,i)=>$(id).className="step "+(S.m>i+1?"dn":S.m==i+1?"on":""));$("sc").textContent="⭐ "+S.sc;const e=Math.floor(((endT||performance.now())-startT)/1000);$("tm").textContent="⏱ "+Math.floor(e/60)+":"+String(e%60).padStart(2,"0")}
+const ov=h=>{$("oc").innerHTML=h;$("ov").classList.add("on")};
+const need=()=>items.filter(i=>!i.got).length;
+/* ---- MISSION 1: platformer ---- */
+function hit(){if(inv>0)return;inv=70;S.sc=Math.max(0,S.sc-5);P.vx=-6*P.dir;P.vy=-8;hint("Ouch! Watch the sparks and rolling barrels (-5).")}
+function update(){const d=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);P.vx+=(d*4.2-P.vx)*.2;P.x=Math.max(20,Math.min(WW-20,P.x+P.vx));if(Math.abs(P.vx)>.3)P.dir=P.vx>0?1:-1;if(P.g&&Math.abs(P.vx)>.3)P.ph+=Math.abs(P.vx)*.045;
+ if((keys[" "]||keys.ArrowUp||keys.w||keys.jump)&&P.g){P.vy=-13;P.g=0}const py=P.y;P.vy+=.7;P.y+=P.vy;P.g=0;
+ if(P.y>=GY){P.y=GY;P.vy=0;P.g=1}PLAT.forEach(p=>{if(P.vy>=0&&py<=p[1]&&P.y>=p[1]&&P.x>p[0]-10&&P.x<p[0]+p[2]+10){P.y=p[1];P.vy=0;P.g=1}});
+ if(inv>0)inv--;BAR.forEach(b=>{b.x+=2.2*b.d;if(b.x>b.b||b.x<b.a)b.d*=-1;if(Math.abs(b.x-P.x)<28&&P.y>GY-34)hit()});
+ SPK.forEach((x,i)=>{if((Math.floor(t/90)+i)%2==0&&Math.abs(x-P.x)<32&&P.y>GY-50)hit()});
+ items.forEach(i=>{if(!i.got&&Math.hypot(i.x-P.x,i.y-(P.y-40))<40){i.got=1;S.sc+=10;hint(i.k+" collected! "+(need()?need()+" left.":"All collected: go to the assembly station."))}});
+ cam=Math.max(0,Math.min(WW-W,cam+(P.x-300-cam)*.1))}
+function interact(){if(mode!="play")return;if(Math.abs(P.x-STN)<90){need()?hint("Still missing "+need()+" item(s). Collect everything first."):asm()}else hint("Nothing to use here. Reach the assembly station on the far right.")}
+function draw(){c.fillStyle="#4fb3ad";c.fillRect(0,0,W,H);c.fillStyle="#e0a33a";c.fillRect(0,300,W,14);c.fillStyle="#3d8f8a";c.fillRect(0,314,W,130);
+ c.save();c.translate(-cam,0);for(let x=80;x<WW;x+=240){c.fillStyle="#bfe6ff";c.fillRect(x,70,90,80);c.fillStyle="#fff8";c.fillRect(x+4,74,40,72);c.strokeStyle="#2b5a58";c.lineWidth=4;c.strokeRect(x,70,90,80)}
+ c.fillStyle="#6b5a4a";c.fillRect(0,GY,WW,60);c.fillStyle="#f2b705";for(let x=0;x<WW;x+=40)c.fillRect(x,GY,20,6);
+ PLAT.forEach(p=>{c.fillStyle="#8a6a3a";c.fillRect(p[0],p[1],p[2],14);c.fillStyle="#f2b705";c.fillRect(p[0],p[1],p[2],4)});
+ SPK.forEach((x,i)=>{const on=(Math.floor(t/90)+i)%2==0;c.fillStyle="#555";c.fillRect(x-20,GY-34,40,34);c.fillStyle=on?"#ffd23f":"#888";c.beginPath();c.moveTo(x-10,GY-34);c.lineTo(x,GY-(on?70:44));c.lineTo(x+10,GY-34);c.fill();c.fillStyle="#fff";c.font="9px sans-serif";c.fillText(on?"SPARKS":"off",x-14,GY-10)});
+ BAR.forEach(b=>{c.save();c.translate(b.x,GY-18);c.rotate(b.x/18);c.fillStyle="#b5473a";c.beginPath();c.arc(0,0,18,0,7);c.fill();c.strokeStyle="#222";c.lineWidth=3;c.stroke();c.fillStyle="#222";c.fillRect(-18,-2,36,4);c.restore()});
+ items.forEach(i=>{if(i.got)return;const f=Math.sin(t*.07+i.x)*5;c.save();c.shadowColor="#ffe066";c.shadowBlur=14+Math.sin(t*.1)*6;if(i.k[0]=="O"){c.strokeStyle="#111";c.lineWidth=7;c.beginPath();c.arc(i.x,i.y+f,13,0,7);c.stroke()}else{c.fillStyle="#cfd6dd";c.fillRect(i.x-4,i.y+f-14,8,28);c.fillRect(i.x-12,i.y+f-18,24,8)}c.restore()});
+ c.fillStyle="#35507a";c.fillRect(STN-60,GY-110,120,110);c.fillStyle="#e8e6df";c.fillRect(STN-50,GY-95,100,40);c.fillStyle="#d63a2f";c.beginPath();c.arc(STN,GY-75,14,0,7);c.fill();c.fillStyle="#fff";c.font="bold 12px sans-serif";c.textAlign="center";c.fillText("ASSEMBLY STATION",STN,GY-118);c.textAlign="left";
+ if(!(inv>0&&t%8<4)){const mv=Math.abs(P.vx)>.3,air=!P.g;man(P.x,P.y,.33,P.dir,air?16:mv?Math.sin(P.ph*6)*12:0,air?0:mv?Math.abs(Math.sin(P.ph*6))*3:Math.sin(t*.05))}c.restore()}
+/* ---- mission 1 mini-game: drag the O-ring into the groove ---- */
+function asm(){mode="asm";ov(`<h2>Build the seal</h2><p>Solid rocket booster joints used rubber O-rings to stop hot gas from escaping. Drag the O-ring into the groove.</p><svg id="as" viewBox="0 0 600 300"><rect width="600" height="300" fill="#2a3340"/><rect x="40" y="50" width="230" height="200" fill="#aab4c0" stroke="#333" stroke-width="3"/><rect x="330" y="50" width="230" height="200" fill="#c3ccd6" stroke="#333" stroke-width="3"/><path d="M270 120a32 32 0 0 0 0 60z" fill="#3b4350" stroke="#ffd23f" stroke-width="3" stroke-dasharray="6 5"/><text x="150" y="150" fill="#333" font-size="16" text-anchor="middle">BOOSTER JOINT</text><circle cx="450" cy="100" r="12" fill="#889"/><circle cx="450" cy="200" r="12" fill="#889"/><circle cx="300" cy="60" r="14" fill="none" stroke="#ffd23f" stroke-dasharray="4 4"/><g id="rg" style="transform:translate(90px,270px)" cursor="grab"><circle r="20" fill="none" stroke="#111" stroke-width="10"/><circle r="26" fill="none" stroke="#ffd23f" stroke-width="2" class="bk"/></g></svg><div id="am" class="cd">Drag the glowing ring.</div>`);
+ const s=$("as"),g=$("rg");let dr=0;const pt=e=>{const p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s.getScreenCTM().inverse())};
+ g.onpointerdown=e=>{if(asmDone)return;dr=1;g.style.transition="none";s.setPointerCapture(e.pointerId)};
+ s.onpointermove=e=>{if(!dr)return;const p=pt(e);g.style.transform=`translate(${p.x}px,${p.y}px)`};
+ s.onpointerup=e=>{if(!dr)return;dr=0;const p=pt(e);g.style.transition="transform .4s";if(Math.hypot(p.x-270,p.y-150)<38){asmDone=1;g.style.transform="translate(270px,150px)";S.sc+=30;hud();$("am").className="cd f";$("am").innerHTML="<b>SEAL ASSEMBLED!</b> +30 <div class='row'><button class='y' onclick='lab1()'>Mission 2: Test the seal ▶</button></div>"}else{g.style.transform="translate(90px,270px)";$("am").className="cd u";$("am").textContent="Not in the groove. Try again."}}}
+/* ---- MISSION 2: the cold test (illustration only) ---- */
+const TT=[70,53,40,36],DUR=[.6,.9,1.4,1.9];
+function lab1(){S.m=2;hud();mode="lab";lab={done:{},raf:0};ov(`<h2>The cold test</h2><p class="sub">Educational illustration, not a calibrated simulation. Times are illustrative, not real measurements.</p><svg id="lb" viewBox="0 0 600 220"><rect width="600" height="220" fill="#2a3340"/><rect x="150" y="20" width="300" height="180" rx="14" fill="#cfd6dd" stroke="#333" stroke-width="4"/><rect x="175" y="40" width="250" height="110" rx="8" fill="#10202c"/><rect id="fr" x="175" y="40" width="250" height="110" rx="8" fill="#bfe6ff" opacity="0"/><rect id="pi" x="285" y="40" width="30" height="10" fill="#888"/><ellipse id="rb" cx="300" cy="115" rx="55" ry="26" fill="none" stroke="#111" stroke-width="14"/><text id="tx" x="300" y="182" text-anchor="middle" font-size="26" font-weight="700" fill="#222">70°F</text></svg><div class="tk"><span>70°F</span><span>53°F</span><span>40°F</span><span>36°F</span></div><input type="range" id="sl" min="0" max="3" value="0"><div class="row"><button class="y" id="rn">Run test</button><span class="st" id="tt">Response: 0.00 s</span></div><div id="lr" class="sub">Run all four temperatures.</div>`);
+ $("sl").oninput=()=>tmp();tmp();$("rn").onclick=run}
+function tmp(){const i=+$("sl").value,k=i/3;$("tx").textContent=TT[i]+"°F";$("fr").setAttribute("opacity",k*.45);$("rb").setAttribute("stroke",`rgb(${17+k*40},${17+k*60},${17+k*90})`);$("rb").style.transform="none"}
+function run(){const i=+$("sl").value,d=DUR[i],t0=performance.now();$("rn").disabled=1;cancelAnimationFrame(lab.raf);const f=n=>{const e=(n-t0)/1000,p=Math.max(0,Math.min(1,(e-.25)/d));let sc=e<.25?1-.55*e/.25:.45+.55*(i?p:1-Math.pow(1-p,3))+(i<2?Math.sin(p*16)*(1-p)*.1*(2-i):0);
+ $("rb").style.transformOrigin="300px 115px";$("rb").style.transform=`scaleY(${sc})`;$("pi").setAttribute("y",40+(1-sc)*55);$("tt").textContent="Response: "+Math.min(d,Math.max(0,e-.25)).toFixed(2)+" s";
+ if(p<1)lab.raf=requestAnimationFrame(f);else{$("rn").disabled=0;if(!lab.done[i]){lab.done[i]=1;S.sc+=10;hud()}$("lr").textContent=Object.keys(lab.done).length+"/4 temperatures tested. "+(i>1?"The cold rubber recovered slowly and stayed stiffer.":"The warm rubber sprang back quickly.");if(Object.keys(lab.done).length==4)cmp()}};lab.raf=requestAnimationFrame(f)}
+function cmp(){$("lr").innerHTML=`<div class="cd"><b>Compare:</b> at which temperature did the seal respond most slowly?<div class="row">${TT.map((x,j)=>`<button onclick="cq(${j},this)">${x}°F</button>`).join("")}</div></div>`}
+function cq(j,b){if(j==3){S.sc+=20;hud();graph()}else{b.style.borderColor="#d63a2f";b.textContent+=" ✗"}}
+function graph(){ov(`<h2>Test results</h2><p>Cold rubber is stiffer and responds more slowly, so a joint seal may not close quickly enough.</p><svg viewBox="0 0 600 220"><rect width="600" height="220" fill="#2a3340"/>${DUR.map((d,i)=>{const h=d/2*150;return`<rect x="${70+i*130}" y="${180-h}" width="80" height="${h}" fill="${["#2f9e5b","#9ad06a","#f2b705","#d63a2f"][i]}"/><text x="${110+i*130}" y="200" fill="#fff" text-anchor="middle" font-size="15">${TT[i]}°F</text>`}).join("")}<text x="300" y="20" fill="#fff" text-anchor="middle" font-size="14">Relative response time (illustrative, not real data)</text></svg><div class="row"><button class="y" onclick="pad()">Mission 3: Launch decision ▶</button></div>`)}
+/* ---- MISSION 3: the decision ---- */
+function pad(){S.m=3;hud();mode="pad";let T=30;const snow=Array.from({length:40},()=>`<i class="sn" style="left:${Math.random()*100}%;animation-duration:${2+Math.random()*3}s;animation-delay:-${Math.random()*4}s"></i>`).join("");
+ ov(`<h2>The final launch decision</h2><div class="pad"><svg viewBox="0 0 600 300"><rect width="600" height="300" fill="#12203a"/><rect y="255" width="600" height="45" fill="#e8eef2"/><rect x="440" y="40" width="34" height="216" fill="#7b8794"/><path d="M440 70h34M440 110h34M440 150h34M440 190h34" stroke="#444" stroke-width="3"/><circle class="bk" cx="457" cy="34" r="6" fill="#f33"/><rect x="262" y="95" width="22" height="160" rx="9" fill="#fff" stroke="#999"/><rect x="334" y="95" width="22" height="160" rx="9" fill="#fff" stroke="#999"/><rect x="284" y="50" width="50" height="205" rx="22" fill="#e07a2f"/><path d="M300 110l-70 40v22l70-10z" fill="#fff" stroke="#999"/><path d="M262 95l11-24 11 24z M334 95l11-24 11 24z" fill="#333"/><circle class="bk" cx="309" cy="70" r="5" fill="#f33"/><text x="40" y="60" fill="#fff" font-size="16" font-weight="700">CHALLENGER</text><rect x="30" y="80" width="130" height="64" rx="6" fill="#000" stroke="#4fd1ff"/><text x="95" y="124" fill="#4fd1ff" font-size="40" text-anchor="middle" font-weight="700">36°F</text><text id="cdn" x="520" y="290" fill="#ffd23f" font-size="22" text-anchor="middle" font-weight="700">T-00:30</text></svg>${snow}</div><p>Ice and snow are on the pad. Use your test results: is it safe to launch?</p><div class="row"><button class="big go" onclick="dec(1)">GO</button><button class="big ng" onclick="dec(0)">NO GO</button></div><div class="row"><button onclick="graph()">Review test results</button></div>`);
+ clearInterval(cdT);cdT=setInterval(()=>{if(T>5)T--;const e=$("cdn");if(e)e.textContent="T-00:"+String(T).padStart(2,"0")+(T==5?" HOLD":"")},1000)}
+const HIST=`<div class="cd"><b>Real history:</b> Challenger launched on 28 January 1986 at about 36°F. The cold affected the booster O-rings, a joint seal failed, and the vehicle broke apart 73 seconds after liftoff. All seven crew members lost their lives.</div><div class="cd f"><b>Why it matters:</b> Engineers had raised concerns about cold-weather launches the night before. Testing, clear communication and safety-first decisions must outweigh schedule pressure.</div>`;
+function dec(go){clearInterval(cdT);if(go){ov(`<h2>Unsafe decision</h2><div class="cd u">GO was the wrong call. The test results showed the seal gets less flexible in the cold.</div><div class="cd"><b>This is a game, not history.</b> Here, the simulation stops. The real events were as follows.</div>${HIST}<div class="row"><button onclick="graph()">Review the evidence</button><button class="y" onclick="pad()">Try again</button></div>`)}
+ else{S.sc+=60;endT=performance.now();hud();mode="end";ov(`<h2>Victory: NO GO!</h2><div class="cd f"><b>Successful safety decision.</b> The countdown is stopped. The launch should be delayed until safety can be demonstrated.</div><p class="sub">Score ${S.sc} · ${$("tm").textContent}</p><div class="cd u"><b>Hypothetical outcome:</b> in this game, your NO GO prevented the accident. That did not happen in real life.</div>${HIST}<p><i>Disasters are rarely one isolated failure. Test, communicate, and stop when safety is not demonstrated.</i></p><div class="row"><button class="y" onclick="start()">↺ Play again</button></div>`)}}
+/* ---- input + loop ---- */
+addEventListener("keydown",e=>{keys[e.key]=1;if(!e.repeat&&(e.key=="e"||e.key=="E"))interact();if(e.key.startsWith("Arrow")||e.key==" ")e.preventDefault()});addEventListener("keyup",e=>keys[e.key]=0);
+const hold=(id,k)=>{const b=$(id);b.onpointerdown=e=>keys[k]=1;["pointerup","pointerleave","pointercancel"].forEach(v=>b.addEventListener(v,()=>keys[k]=0))};hold("bl","ArrowLeft");hold("br","ArrowRight");hold("bj","jump");
+$("bi").onclick=interact;$("rs").onclick=()=>{asmDone=0;start()};
+function loop(){t++;if(mode=="play")update();if(mode!="end")draw();if(t%20==0&&mode!="end")hud();requestAnimationFrame(loop)}
+asmDone=0;start();loop();
+</script></body></html>

@@ -54,12 +54,17 @@ kbd{background:#000;border:1px solid var(--ln);padding:0 6px;border-radius:3px;f
 <div class="hud" id="hud"></div>
 <div class="tools"><input id="q" type="search" placeholder="Search chapters or topics (press /)" aria-label="Search chapters"><span id="chips"></span></div>
 <div class="grid" id="grid"></div><div class="empty" id="em">No chapters match your search.</div>
-<footer><span>Shortcuts: <kbd>1</kbd>&ndash;<kbd>4</kbd> open a chapter &middot; <kbd>/</kbd> search &middot; <kbd>C</kbd> continue</span><span>Progress is saved in this browser.</span></footer>
+<footer><span>Shortcuts: <kbd>1</kbd>&ndash;<kbd>9</kbd> open a chapter &middot; <kbd>/</kbd> search &middot; <kbd>C</kbd> continue</span><span>Progress is saved in this browser.</span></footer>
 </main>
 <script>
 const CH=[
 {f:'chapter_1_2.html',no:'Chapter 1 & 2',t:'Factory Terms',g:'Terms',k:'sm_terms',n:13,m:'Multiple choice',d:'Walk a factory floor and match 13 situations to the correct safety term.',l:['Hazard, danger, risk and severity','Accident, incident and near miss','Safety vs health','Physical and economic infeasibility']},
 {f:'chapter_3.html',no:'Chapter 3',t:'Accident Investigation',g:'Investigation',k:'aig1',n:42,m:'Classify findings',d:'Investigate nine zones, collect evidence and classify every finding.',l:['Accident and incident investigation','Ladder accident and common causes','Engineering defences and fail-safe design','FMEA, fault trees and investigation models']},
+{f:'chapter_6.html',no:'Chapter 6',t:'Ergonomics',g:'Ergonomics',k:'erg1',n:50,m:'Hazard or safe',d:'Inspect a workshop and judge lifting, posture, repetition, vibration and workstation set-up.',l:['Lifting and the NIOSH Lifting Equation','Awkward posture and repetition','Grip, contact stress and vibration','Ergonomic controls and assessment']},
+{f:'chapter_8.html',no:'Chapter 8',t:'Electrical Hazards',g:'Electrical',k:'ehz1',n:42,m:'Hazard or safe',d:'Walk an electrical training hall and decide whether each object is a hazard or compliant.',l:['Detection, grounding and damaged tools','Wet conditions and overhead lines','Arc flash and electrical fire','Lockout/tagout and the safety program']},
+{f:'chapter_9.html',no:'Chapter 9',t:'Health and Toxic Substances',g:'Health',k:'htx1',n:45,m:'Stations and challenges',d:'Investigate nine industrial hygiene stations and answer 45 challenges.',l:['Toxic substances and air contaminants','Detection tools and exposure calculations (TWA)','Limits and standards (TLV, PEL, REL, STEL)','NFPA diamond and spill response']},
+{f:'chapter_11.html',no:'Chapter 11',t:'Safety Signs and Tags',g:'Signs & Tags',k:'l11',n:74,m:'Hazard or safe',d:'Inspect signs, tags, lockout devices, energy sources and hazmat placards in a nine-zone facility.',l:['Engineering controls and ANSI sign classes','NFPA 704 diamond and accident prevention tags','Lockout/tagout and hazardous energy','DOT hazard classes and placards']},
+{f:'chapter_12.html',no:'Chapter 12',t:'PPE and First Aid',g:'PPE',k:'ppe1',n:54,m:'Stations and challenges',d:'Work through eleven stations on protective equipment and first aid.',l:['PPE selection and hearing protection','Eye, face and respiratory protection','Head, body, hand and foot protection','First-aid supplies and situations']},
 {f:'chapter_13.html',no:'Chapter 13',t:'Fire Safety',g:'Fire',k:'msf1',n:31,m:'Hazard or safe',d:'Walk an industrial room and decide whether each object is a fire hazard or compliant.',l:['Exits and emergency egress','Electrical clearances and housekeeping','Hot work and flammable liquids','Equipment overheating']},
 {f:'chapter_15.html',no:'Chapter 15',t:'Mechanical Safety',g:'Mechanical',k:'msm1',n:22,m:'Hazard or safe',d:'Inspect a mechanical workshop and judge each machine and its guarding.',l:['Point of operation guards','Power transmission and nip points','Rotating parts and lockout/tagout','Material handling and machine anchoring']}];
 const $=id=>document.getElementById(id);let F='All';
@@ -79,7 +84,7 @@ $('chips').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;F=b.dat
 $('q').oninput=render;$('rnd').onclick=()=>{location.href=CH[Math.floor(Math.random()*CH.length)].f};
 let rt=0;$('rsall').onclick=function(){if(rt){clearTimeout(rt);rt=0;this.textContent='Reset all progress';try{CH.forEach(c=>localStorage.removeItem(c.k));localStorage.removeItem('sm_last')}catch(e){}render()}else{this.textContent='Confirm reset?';rt=setTimeout(()=>{rt=0;this.textContent='Reset all progress'},3000)}};
 addEventListener('keydown',e=>{if(e.target.matches('input')){if(e.key=='Escape')e.target.blur();return}if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
-if(k=='/'){e.preventDefault();$('q').focus()}else if(k=='c')location.href=$('cont').href;else if(k>='1'&&k<='4')location.href=CH[+k-1].f});
+if(k=='/'){e.preventDefault();$('q').focus()}else if(k=='c')location.href=$('cont').href;else if(k>='1'&&k<='9'&&CH[+k-1])location.href=CH[+k-1].f});
 addEventListener('pageshow',render);render();
 (function(){const cv=$('fx'),x=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let w,h,d,on=true,M={x:-999,y:-999,a:0},S=[],raf=0;
 try{on=localStorage.getItem('sm_fx')!='0'&&!rm}catch(e){on=!rm}

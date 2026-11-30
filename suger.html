@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case Study: Savannah Sugar &ndash; The Final Shift</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#16181a;--pn:#202428;--ln:#3a4046;--tx:#e8e6df;--mu:#9aa1a6;--ye:#f2b705;--rd:#d63a2f;--gr:#2f9e5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--tx);font:15px/1.45 "Barlow","Segoe UI",Arial,sans-serif;user-select:none}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;margin:0;letter-spacing:.3px}
+.top{flex:none;background:repeating-linear-gradient(-45deg,var(--ye) 0 14px,#111 14px 28px);padding:5px 0}
+.top>div{background:var(--bg);padding:6px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:26px;text-transform:uppercase}
+.ttl{display:flex;flex-direction:column}.cn,.k{font:700 13px "Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--ye)}.k{color:var(--mu);font-size:12px;letter-spacing:.8px;display:block;margin-bottom:6px}
+.sub{color:var(--mu);font-size:13px}
+button,a.hm{font:inherit;background:var(--pn);color:var(--tx);border:1px solid var(--ln);padding:7px 12px;border-radius:3px;cursor:pointer;transition:.15s;text-decoration:none;display:inline-block;touch-action:manipulation}
+button:hover,a.hm:hover{border-color:var(--ye)}button:focus-visible,a.hm:focus-visible{outline:2px solid var(--ye);outline-offset:2px}
+button.y{background:var(--ye);color:#111;font-weight:700;border-color:var(--ye)}button.p{background:var(--rd);border-color:var(--rd);font-weight:700}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+#app{flex:1;position:relative;min-height:0}
+.scene{display:none;position:absolute;inset:0;padding:12px}.scene.on{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fade .6s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* map */
+#s-map{padding:0}#mapbox{position:absolute;inset:0;overflow:hidden;background:#0b2545}
+#lbl{position:absolute;top:12px;left:14px;font:700 clamp(1.1rem,3.5vw,2rem) "Barlow Condensed",Arial Narrow,Arial,sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 0 8px #000;text-transform:uppercase}
+#ttl{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,#000d);min-height:110px;text-align:left}
+#ttl b{display:block;font:700 clamp(1.6rem,5vw,3rem) "Barlow Condensed",Arial Narrow,Arial,sans-serif;color:var(--ye);letter-spacing:.08em;min-height:1.2em;text-transform:uppercase}#ttl span{color:var(--tx);font-size:clamp(.9rem,2.2vw,1.2rem)}
+#skip{position:absolute;top:10px;right:12px}
+/* genie: same as first file */
+#s-genie{text-align:center;padding:16px;font-family:"Segoe UI",system-ui,Arial,sans-serif}
+#genie{font-size:clamp(70px,18vw,140px);animation:fl 3s ease-in-out infinite!important;filter:drop-shadow(0 0 25px #7b5cff)}@keyframes fl{50%{transform:translateY(-14px)}}
+#gt{max-width:680px;text-align:left;font-size:clamp(.95rem,2.6vw,1.15rem);line-height:1.55;min-height:230px;white-space:pre-wrap;color:#eef1f6}
+#enter{background:#ffc400;color:#111;border:0;border-radius:10px;padding:12px 22px;font-size:1rem;font-weight:800;cursor:pointer;margin:5px}#enter:hover{background:#ff7a1a}
+.panel{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ye);padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+/* game */
+#s-game.on{justify-content:flex-start;align-items:stretch;padding:8px;touch-action:none}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;flex:none}
+.st{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ye);padding:4px 10px;flex:1 1 110px}
+.st b{display:block;font:700 22px "Barlow Condensed",Arial Narrow,Arial,sans-serif}.st span{color:var(--mu);font-size:12px}.st b span{color:inherit;font-size:inherit}
+.bar{height:10px;background:#000;border:1px solid var(--ln);margin-top:9px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gr),var(--ye),var(--rd));transition:width .4s}
+#mt{flex:none;font-size:1.2rem}
+#wrap{position:relative;flex:1;min-height:0;margin:8px 0}
+canvas#cv{width:100%;height:100%;display:block;object-fit:contain;background:#000;border:1px solid var(--ln)}
+#msg{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(10,12,14,.88);border-left:4px solid var(--ye);padding:6px 14px;font-weight:600;font-size:clamp(.8rem,2vw,1rem);max-width:92%;text-align:center}#msg:empty{display:none}
+#ctl{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px}#ctl button{font-size:1.1rem;min-width:52px;padding:10px 14px}
+#dp{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,50px);gap:4px}
+@media(hover:hover) and (pointer:fine){#ctl{display:none}}
+/* end */
+#s-end.on{justify-content:flex-start;overflow:auto;background:rgba(10,12,14,.82)}
+#endbox{margin:auto;width:100%;max-width:720px;text-align:center}
+.banner{font:700 clamp(2rem,7vw,4rem)/1.05 "Barlow Condensed",Arial Narrow,Arial,sans-serif;text-transform:uppercase;margin:4px 0 10px}.good{color:var(--gr)}.bad{color:var(--rd)}
+.card{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ye);padding:14px 16px;text-align:left;margin:10px 0}
+@media(prefers-reduced-motion:reduce){*:not(#genie){animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="top"><div><span class="ttl"><span class="cn">Case Study</span><h1>Savannah Sugar: The Final Shift</h1></span><span class="sub">Role: Safety Engineer &middot; Combustible Dust Explosion</span><span class="nv"><a class="hm" href="index.html">&#8962; Home</a> <a class="hm" href="case_studies.html">&#9776; Case Studies</a> <button id="fxb" type="button">Background: On</button> <button id="fsb" type="button">&#x26F6; Fullscreen</button></span></div></div>
+<div id="app">
+<section id="s-map" class="scene on"><div id="mapbox"><svg id="svg" viewBox="-180 -90 360 180" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"></svg><div id="lbl"></div>
+<div id="ttl"><b id="t1"></b><span id="t2"></span></div><button id="skip" type="button">Skip &#9654;</button></div></section>
+
+<section id="s-genie" class="scene" style="background:radial-gradient(circle,#1a1030,#000)"><div id="genie">🧞</div><div id="gt"></div><button id="enter" style="display:none">ENTER THE FACTORY ▶</button></section>
+
+<section id="s-game" class="scene"><div class="hud" id="hud"><div class="st"><span>Time left</span><b><span id="tm">150</span> s</b></div><div class="st"><span>Danger</span><div class="bar"><i id="dg"></i></div></div><div class="st"><span>Vents open</span><b><span id="vn">0</span> / 4</b></div><div class="st"><span>Zones clean</span><b><span id="cl">0</span> / 6</b></div><div class="st" style="flex:2 1 230px"><span>Controls</span><div class="sub">WASD / arrows move &middot; Space sweep &middot; V open vent</div></div><button id="mt" type="button">&#128266;</button></div>
+<div id="wrap"><canvas id="cv" width="900" height="500"></canvas><div id="msg"></div></div>
+<div id="ctl"><div id="dp"><span></span><button data-k="up">&#9650;</button><span></span><button data-k="left">&#9664;</button><button data-k="down">&#9660;</button><button data-k="right">&#9654;</button></div>
+<div><button id="bc">&#129529; Sweep</button> <button id="bv">&#129695; Open vent</button></div></div></section>
+
+<section id="s-end" class="scene"><div id="endbox"></div></section>
+</div>
+<script>
+const $=id=>document.getElementById(id);let muted=false,AC;
+function beep(f=520,d=.15,t="sine"){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+$("mt").onclick=()=>{muted=!muted;$("mt").textContent=muted?"🔇":"🔊"};
+function show(id){document.querySelectorAll(".scene").forEach(s=>s.classList.remove("on"));$(id).classList.add("on")}
+function type(el,txt,sp,cb){let i=0;el.textContent="";const t=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i%3==0)beep(700,.02,"square");if(i>=txt.length){clearInterval(t);cb&&cb()}},sp)}
+
+/* ---- MAP: real lon/lat coordinates (x=lon, y=-lat) ---- */
+const P=(a,fill,extra="")=>{let s="";for(let i=0;i<a.length;i+=2)s+=a[i]+","+(-a[i+1])+" ";return `<polygon points="${s}" fill="${fill}" ${extra} vector-effect="non-scaling-stroke"/>`};
+const L=(a,col,w)=>{let s="";for(let i=0;i<a.length;i+=2)s+=a[i]+","+(-a[i+1])+" ";return `<polyline points="${s}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`};
+const land="#2f4a3a",st="#5d7f68 ";
+const NA=[-168,66,-162,70,-156,71.3,-141,69.7,-128,70.2,-115,68,-98,68,-95,71.5,-88,68.8,-82.5,68,-86,66,-91.5,62.5,-94.5,59,-90,57,-85,55.3,-82.3,53,-79,51.4,-78.6,54,-77.3,58,-78,60.4,-77.5,62.4,-72,61.2,-66.5,58.8,-62.5,58.8,-60,55.5,-56,52,-60,50.2,-66,50.2,-67.5,49.4,-64.8,47,-61,45.7,-64.5,43.6,-67,44.8,-70,43.7,-70.7,42.7,-70,41.8,-74,40.6,-75.5,38.4,-75.9,37,-75.5,35.2,-77.5,34.5,-79,33.4,-81,32,-81.45,30.7,-80.5,28.5,-80.1,26.8,-80.4,25.2,-81.8,26.1,-82.7,27.6,-82.7,28.9,-84,30,-85.3,29.7,-88.1,30.3,-89.6,30.2,-89.3,29.2,-93.8,29.7,-97.2,27.7,-97.7,24,-97.2,20.7,-96.2,19.2,-94.6,18.2,-91.5,18.6,-90.4,19.7,-90.3,21,-87,21.5,-87.5,18.2,-88.3,16.4,-87.5,15.8,-85,15.9,-83.4,15,-83.6,12.6,-83,9.8,-81.5,9,-79.5,9.6,-77.4,8.7,-78.5,8,-80.5,7.4,-83.2,8.4,-85.7,10,-87.5,13,-91.4,14.1,-93.9,15.9,-96.5,15.7,-101.5,17.5,-105.3,19.9,-106.5,23.2,-109.5,27,-112.2,30.8,-114.7,31.8,-114.7,30.5,-112.2,27,-109.8,23.3,-110.4,22.9,-112,24.5,-114.5,27.8,-116.7,31.5,-117.1,32.5,-118.5,34,-120.6,34.6,-121.9,36.6,-124.2,40.4,-124.1,46.2,-124.7,48.4,-125,50,-128.5,52.5,-132,56.5,-135.5,58.5,-141.5,60,-148,60,-152,59.3,-154,57.5,-158,56,-164.5,54.6,-160,57.5,-161.5,58.7,-162.5,60,-165.5,62.8,-163,64.5];
+const SA=[-77.4,8.7,-75.5,10.6,-72.5,11.9,-70.2,11.5,-66,10.6,-61,10.5,-58,6.9,-52,4.9,-50,1.8,-50.4,0,-44.5,-2.5,-38,-4.2,-35.3,-5.5,-34.9,-8,-38.5,-13,-39,-17.5,-41,-22,-44.5,-23.3,-48.5,-26,-48.8,-28.5,-53,-34,-56.2,-34.9,-57.2,-38.2,-62,-39,-64.8,-42.1,-65.5,-45,-67.5,-46.5,-66,-48,-69,-51,-68.3,-53.2,-68.6,-54.8,-71,-54,-74,-52,-75.5,-48.5,-73.8,-44,-73.4,-37,-71.6,-32,-71.5,-28,-70.3,-24,-70.2,-19,-75,-15.5,-78.5,-10,-80.8,-6.5,-81.3,-4.5,-80,-2.5,-80.9,-1,-79.8,1.6,-77.8,4.2,-77.4,6.5];
+const AF=[-17.4,14.7,-15.5,11.2,-13.5,9.5,-11,6.5,-7.5,4.4,-4,5.1,1,5.8,4.5,6.3,6,4.3,8.5,4.4,9.7,3,9.3,-1,11.5,-3.5,13.5,-9,13.2,-12.2,12,-15.5,11.8,-17.6,14.5,-22.5,15.2,-27,16.5,-28.6,18.2,-31.7,18.5,-34.2,20,-34.8,25.5,-34,28,-32.8,32.5,-28.5,32.9,-26,35.4,-23.5,34.8,-19.8,36.5,-18,40.4,-15.5,40.7,-11,39.2,-6,40.2,-2.8,43.5,0.8,46,2.2,48,5,50.8,11.9,43.3,12.7,43.2,12.8,39.5,19.2,37.3,21.5,35.5,27,32.7,29.9,32.2,31.3,25,32,20,32,15,32.2,11,33,10.2,34.5,11,37.2,5,36.8,-2,35.3,-5.3,35.9,-9.5,31,-13,27.5,-15,24.5,-17,21,-16.4,16.5];
+const EA=[-9.3,38.7,-9,43.2,-4,43.5,-1.2,46,-4.5,48.4,1.5,50.2,3.5,51.4,8.6,54,8.2,56.8,10.6,57.7,10.3,55.6,14,54,18,54.8,21,57,24,57.5,23.5,59.2,30,60,22.5,60,21.3,63,25,65,22,65.8,18,63,17.2,61,19,59.7,16.5,57.5,14,55.5,12.5,56,11.5,59,8,58.2,5.5,59.2,5,62,10,64,14,67.5,18,69.6,25,71,31,70.4,41,67.5,44,68.5,53,68.5,60,69.7,68,72.5,73,71,78,72.5,87,75.2,104,77.7,113,74,128,72,140,72.5,160,70,180,68.8,180,65,172,60.2,163,57.8,162,54.5,156.8,51.1,155.7,54.5,156.5,57.5,161,60.2,150,59.5,143,59.3,137,54.5,141,50,138,46.5,135,43.5,131,42.5,129,40,128,38.5,129.4,36,126.5,34.5,126.5,37,124.5,39.8,121.5,39,119,39.2,119.2,37.2,122.5,37.4,119.5,35,121.8,31.8,120.5,27,118.5,24.5,114,22.2,109.5,21.5,106.5,19.5,108.5,16,109.2,12,107,10.4,105,8.7,103,11,100,13.5,99.5,10,100.5,7,103.5,2,104.2,1.3,101.3,2.8,100.3,5.4,98.3,8,98.6,10,97.7,15,94.2,18.5,91.5,22.5,88.5,21.8,86.8,20.5,82.3,16.5,80.2,12.6,79.8,10.3,77.5,8.1,76.3,9.8,74.8,12.8,72.8,19.5,72.6,21.5,69,22.3,67,24.8,62,25.2,57,27,54,26.7,50.3,30,48.5,30,50.2,26.3,51.8,25.9,53,24.2,56.3,26,56.4,24.5,59.8,22.5,58.6,20.5,55.5,17.2,49,14.5,45,12.9,42.9,16,39,21.5,37.3,25,35,28,34.9,29.5,34.2,31.3,36,35,36,36.7,30,36.4,27,37,26.2,40.5,23.5,40,22.5,36.5,21.5,38,19.5,40.3,19.5,42,16.5,43.5,14,45.2,12.4,45.3,13.5,43.6,16.5,41.5,18.5,40.1,16.6,38,15.7,38,15.7,40,13,41.3,10.5,43,8.5,44.3,6,43.1,3.2,43.2,3,41.8,0,40.5,-0.5,38.5,-2,36.7,-5.4,36,-6.9,37.2];
+const AU=[114,-22,122,-18,130,-12,136,-12,137,-16,142,-11,145,-15,153,-26,150,-37,147,-38.5,140,-38,136,-35,131,-31.5,123,-33.8,115,-34,114,-26];
+const GL=[-73,78.5,-67,80.5,-55,82,-35,83.4,-20,82.2,-18,80,-19,77,-22,71.5,-26,68.5,-33,66.8,-40,65.2,-42,62.5,-44,60.2,-48,60.8,-51.5,64,-54,69.5,-57,71.5,-62,73.5,-66,76,-72,77.5];
+const ISL=[[-24.5,65.5,-18,66.2,-14.5,65.7,-18,63.4,-22.5,63.8],[-5.7,50,1.4,51,0,53.5,-2,55.8,-3,58.6,-5.5,58.5,-6,56,-3.2,54.8,-5,51.7],[130.5,31.5,135,33.5,140,35,141.5,38.5,141.8,41.5,140,40,136,36.5,132,35],[140.5,42,145.5,43.5,142,45.5],[95.3,5.5,98.5,3.8,104,-1.5,106,-6,101,-2.5,97,2.5],[106,-6,114,-7.8,114.5,-8.5,106,-7],[109,1,117,7,119,1,116,-4,110,-3],[131,-1,141,-3,150,-10,143,-9,137,-5],[43.5,-25,47.5,-25,50,-15.5,49,-12,44,-17],[172.5,-34.5,178.5,-37.5,175.5,-41.5,174.5,-39.5],[172.5,-40.5,174.5,-41.5,170.5,-46,167,-46,172,-41.5],[-84.9,21.9,-79,22.5,-74.2,20.2,-77.5,19.9,-82.5,22.3],[-74.4,19.8,-69.9,19.7,-68.4,18.6,-72.8,18,-74.4,18.4],[-80,73.5,-68,70.2,-62,67.2,-64.5,63.5,-71,64.8,-77.5,67.5,-73.5,68.8,-79.5,70.5],[-118,72.5,-105,72.5,-104,69.6,-112,68.8,-118.5,70.5],[-90,76.5,-78,76,-72,78.8,-72,82,-80,83,-90,81.5,-92,79],[-59.3,47.7,-52.7,46.7,-52.8,48.5,-55.5,51.6,-58.8,48.7]];
+const US=[-124.7,48.4,-123,48.3,-95,49,-89.5,48,-84.8,46.5,-82.5,45.3,-82.4,43,-83.1,42,-79,43,-76.5,44,-75,45,-71.5,45,-69.2,47.4,-67.8,47,-67,44.8,-70,43.7,-70.7,42.7,-70,41.8,-71.5,41.4,-74,40.6,-74,39.5,-75.5,38.4,-75.9,37,-75.5,35.2,-77.5,34.5,-79,33.4,-80.5,32.4,-81,32,-81.45,30.7,-80.5,28.5,-80.1,26.8,-80.4,25.2,-81.1,25.2,-81.8,26.1,-82.7,27.6,-82.7,28.9,-84,30,-85.3,29.7,-86.5,30.4,-88.1,30.3,-89.6,30.2,-89.3,29.2,-91.2,29.2,-93.8,29.7,-94.8,29.3,-97.2,27.7,-97.2,25.9,-99.1,26.4,-100.7,29.1,-102.4,29.8,-103.2,29,-104.5,29.7,-106.5,31.8,-108.2,31.8,-108.2,31.3,-111,31.3,-114.8,32.5,-117.1,32.5,-118.5,34,-120.6,34.6,-121.9,36.6,-122.5,37.8,-124.2,40.4,-124.1,43,-124.1,46.2];
+const LAKES=[[-92,46.8,-89,48,-85,47.5,-84.5,46.5,-88,46.8],[-87.8,42,-87,45.8,-85.5,46,-86,43,-86.5,42],[-84.5,46,-82,45.8,-80,44.7,-81.5,43.5,-83.5,44.5],[-83.5,41.7,-82.5,42.6,-79,42.8,-81,41.6],[-79.8,43.3,-76,43.5,-76.5,44.2,-79,43.7]];
+const GA=[-85.61,35,-83.11,35,-83.35,34.7,-82.9,34.48,-82.6,34,-82.2,33.6,-81.8,33.2,-81.45,32.65,-81,32.1,-80.88,32.04,-81.1,31.75,-81.4,31.2,-81.45,30.7,-82,30.37,-82.2,30.57,-84.86,30.7,-85,31,-85.1,32,-85.18,32.87];
+const RIV=[-81.8,33.2,-81.6,32.85,-81.45,32.58,-81.34,32.4,-81.25,32.3,-81.19,32.22,-81.165,32.185,-81.152,32.158,-81.147,32.135,-81.125,32.105,-81.09,32.075,-81.04,32.045,-80.98,32.03,-80.9,32.02];
+const ALL=[NA,SA,EA,AF,AU,GL,...ISL];
+const ML=(a,w,col,o)=>{let s="";for(let i=0;i<a.length;i+=2)s+=a[i]+","+(-a[i+1])+" ";return `<polyline points="${s}" fill="none" stroke="${col}" stroke-width="${w}" opacity="${o}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`};
+const EL=(x,y,rx,ry,f,o)=>`<ellipse cx="${x}" cy="${-y}" rx="${rx}" ry="${ry}" fill="url(#${f})" opacity="${o}"/>`;
+const pip=(a,b,p)=>{let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if((p[i+1]>b)!=(p[j+1]>b)&&a<(p[j]-p[i])*(b-p[i+1])/(p[j+1]-p[i+1])+p[i])c=!c;return c};
+const dRiv=(a,b)=>{let m=9;for(let i=0;i<RIV.length-2;i+=2){const x1=RIV[i],y1=RIV[i+1],x2=RIV[i+2],y2=RIV[i+3],dx=x2-x1,dy=y2-y1,t=Math.max(0,Math.min(1,((a-x1)*dx+(b-y1)*dy)/(dx*dx+dy*dy))),d=Math.hypot(a-x1-t*dx,b-y1-t*dy);if(d<m)m=d}return m};
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+function patches(x0,x1,y0,y1,n,s){let o="";for(let i=0;i<n;i++){const lo=x0+rnd()*(x1-x0),la=y0+rnd()*(y1-y0);if(!pip(lo,la,US))continue;const d=dRiv(lo,la),k=rnd();let col,op=.5;if(d<.006)continue;if(d<.03*s*8||lo>-81.02)col=k<.5?"#4f8a6b":"#5f9a74";else col=k<.55?"#2f5d34":k<.8?"#3a6b3c":k<.92?"#98935a":"#a8a064";const rx=(.4+rnd())*.02*s,ry=rx*(.5+rnd()*.6);o+=`<ellipse cx="${lo}" cy="${-la}" rx="${rx}" ry="${ry}" fill="${col}" opacity="${op}" transform="rotate(${rnd()*180|0} ${lo} ${-la})"/>`}return o}
+const bld=(x,y,w,h,f)=>`<rect x="${x}" y="${-y}" width="${w}" height="${h}" fill="${f}"/>`;
+let fac=bld(-81.1672,32.1485,.0085,.005,"#6f7270")+bld(-81.1668,32.1482,.0077,.0004,"#4a4d4f");
+for(let i=0;i<5;i++)fac+=`<circle cx="${-81.1655+i*.0013}" cy="${-32.1479}" r=".00045" fill="#d6dce2" stroke="#7b838c" stroke-width=".00008"/>`;
+fac+=bld(-81.1660,32.1470,.0050,.0012,"#e9dfc4")+bld(-81.1664,32.1456,.0030,.0010,"#b9a97a")+bld(-81.1630,32.1458,.0035,.0014,"#8b929a")+bld(-81.1670,32.1445,.0070,.0004,"#ff7a1a")+bld(-81.1672,32.1440,.0085,.0003,"#444");
+$("svg").innerHTML=`<defs><linearGradient id="ld" gradientUnits="userSpaceOnUse" x1="0" y1="-90" x2="0" y2="90"><stop offset="0" stop-color="#eef3f6"/><stop offset=".1" stop-color="#e3eaee"/><stop offset=".14" stop-color="#9aa896"/><stop offset=".2" stop-color="#4b6f4a"/><stop offset=".28" stop-color="#4f7d49"/><stop offset=".33" stop-color="#8f9a5a"/><stop offset=".37" stop-color="#c1a86b"/><stop offset=".42" stop-color="#a99a5a"/><stop offset=".47" stop-color="#3f7a3f"/><stop offset=".53" stop-color="#2e6e3a"/><stop offset=".58" stop-color="#5a8a44"/><stop offset=".63" stop-color="#b79c62"/><stop offset=".7" stop-color="#7f9a58"/><stop offset=".78" stop-color="#5b7a58"/><stop offset=".86" stop-color="#dfe8ea"/><stop offset="1" stop-color="#f3f6f8"/></linearGradient>
+<linearGradient id="oc" gradientUnits="userSpaceOnUse" x1="0" y1="-90" x2="0" y2="90"><stop offset="0" stop-color="#0d3a5f"/><stop offset=".5" stop-color="#0a3055"/><stop offset="1" stop-color="#082442"/></linearGradient>
+<radialGradient id="rd"><stop offset="0" stop-color="#cdb070" stop-opacity=".85"/><stop offset="1" stop-color="#cdb070" stop-opacity="0"/></radialGradient>
+<radialGradient id="rj"><stop offset="0" stop-color="#1c5a2c" stop-opacity=".8"/><stop offset="1" stop-color="#1c5a2c" stop-opacity="0"/></radialGradient>
+<radialGradient id="ri"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<clipPath id="lc">${ALL.map(a=>P(a,"")).join("")}</clipPath></defs>
+<rect x="-400" y="-300" width="900" height="600" fill="url(#oc)"/><rect x="-180" y="70" width="360" height="20" fill="#eef3f6"/>
+<g id="gr" opacity="1">${[-150,-120,-90,-60,-30,0,30,60,90,120,150].map(l=>`<line x1="${l}" y1="-90" x2="${l}" y2="90" stroke="#8fb8d8" stroke-width=".6" opacity=".13" vector-effect="non-scaling-stroke"/>`).join("")+[-60,-30,0,30,60].map(l=>`<line x1="-180" y1="${-l}" x2="180" y2="${-l}" stroke="#8fb8d8" stroke-width=".6" opacity=".13" vector-effect="non-scaling-stroke"/>`).join("")}</g>
+${ALL.map(a=>P(a,"none",'stroke="#4b9bc7" stroke-width="9" opacity=".22" stroke-linejoin="round" vector-effect="non-scaling-stroke"')).join("")}
+${ALL.map(a=>P(a,"url(#ld)",'stroke="#2b4a38" stroke-width=".8" stroke-linejoin="round" vector-effect="non-scaling-stroke"')).join("")}
+<g clip-path="url(#lc)">${EL(15,23,30,9,"rd",.9)+EL(45,24,13,8,"rd",.8)+EL(105,42,18,6,"rd",.7)+EL(134,-25,17,9,"rd",.9)+EL(-110,35,14,8,"rd",.5)+EL(-62,-3,14,9,"rj",.9)+EL(22,0,12,7,"rj",.8)+EL(105,12,9,8,"rj",.6)+EL(95,60,45,8,"rj",.5)+EL(-105,58,35,7,"rj",.45)+EL(-40,72,16,9,"ri",.9)+EL(-68,-45,8,16,"rd",.35)
++ML([-150,63,-135,58,-122,50,-114,43,-107,37,-106,32],7,"#7b6a55",.4)+ML([-72,10,-75,0,-78,-10,-72,-18,-70,-30,-71,-40,-72,-50],7,"#7b6a55",.4)+ML([68,36,78,34,88,28,97,28],9,"#8a7a66",.5)+ML([6,45,11,46.5,16,47],5,"#8a8a80",.5)+ML([60,68,60,60,59,52],5,"#7b6a55",.35)+ML([-85,34,-80,37,-76,41,-72,45],5,"#6a6a50",.4)+ML([-8,32,-2,35,8,36],5,"#8a7a66",.35)}</g>
+${P(US,"rgba(255,255,255,.04)",'stroke="#b9cfc0" stroke-width=".8" stroke-linejoin="round" vector-effect="non-scaling-stroke"')}
+${LAKES.map(a=>P(a,"#0e3b63",'stroke="#2b4a38" stroke-width=".6" vector-effect="non-scaling-stroke"')).join("")}
+<g id="gal">${P(GA,"rgba(255,196,0,0)",'stroke="#ffc400" stroke-width="1.5"')}</g>
+<g id="loc" opacity="0" style="transition:opacity .8s">${patches(-81.85,-80.4,31.75,32.55,420,1)+patches(-81.22,-81.1,32.11,32.19,170,.12)}
+${ML(RIV,5,"#2f7fc4",1)+ML([-81.55,31.55,-81.3,31.85,-81.2,32,-81.15,32.15,-81.1,32.25,-81.05,32.4],2.2,"#d9c987",.95)+ML([-81.7,32.15,-81.4,32.1,-81.12,32.06],2,"#d9c987",.9)+ML([-81.09,32.08,-81.12,32.1,-81.16,32.14],1.6,"#cfcfcf",.95)+ML([-81.05,32.03,-81,32.12,-80.95,32.25],1.6,"#cfcfcf",.8)+ML([-81.25,32.22,-81.17,32.15,-81.1,32.07],1.5,"#222",.9)}
+<ellipse cx="-81.09" cy="-32.08" rx=".03" ry=".016" fill="#9a9a96" opacity=".75"/><ellipse cx="-81.165" cy="-32.15" rx=".012" ry=".006" fill="#8d8d88" opacity=".7"/></g>
+<g id="fac" opacity="0">${fac}</g>
+<g id="mk" opacity="0"><circle id="m1" fill="#fff"/><circle id="m2" fill="#ff3b3b"/><circle id="m3" fill="none" stroke="#ff3b3b"><animate attributeName="opacity" values="1;0" dur="1.2s" repeatCount="indefinite"/></circle></g><g id="ocn" font-family="sans-serif" font-style="italic" fill="#9fc6e6" text-anchor="middle" opacity=".7"><text x="-35" y="-12" font-size="7">Atlantic Ocean</text><text x="-140" y="-2" font-size="7">Pacific Ocean</text><text x="80" y="14" font-size="7">Indian Ocean</text><text x="160" y="-5" font-size="7">Pacific Ocean</text></g><g id="sl" font-family="sans-serif" font-weight="700" fill="#e8f0e8" text-anchor="middle" opacity="0" font-size=".3"><text x="-80.9" y="-34">SOUTH CAROLINA</text><text x="-82.4" y="-29.8">FLORIDA</text><text x="-86.8" y="-32.6">ALABAMA</text><text x="-79.9" y="-35.4">NORTH CAROLINA</text><text x="-79.2" y="-31.2" fill="#9fc6e6" font-style="italic">Atlantic Ocean</text></g><g id="tx" font-family="sans-serif" font-weight="800" fill="#fff" text-anchor="start"></g>`;
+const SAV=[-81.09,32.08],PW=[-81.163,32.1478];
+// steps: viewBox [x,y,w,h], label
+const steps=[[[-180,-90,360,180],""],[[-128,-52,70,35],"UNITED STATES"],[[-88,-35.2,10,5],"GEORGIA"],[[-81.8,-32.45,1.4,.7],"SAVANNAH"],[[-81.32,-32.21,.3,.15],"PORT WENTWORTH"],[[-81.2,-32.166,.06,.03],"IMPERIAL SUGAR REFINERY"]];
+let vb=[-180,-90,360,180],run=true;
+function setVB(v){vb=v;$("svg").setAttribute("viewBox",v.join(" "));const r=v[2]/110;[["m1",SAV,1],["m2",PW,1]].forEach(([i,p,k])=>{$(i).setAttribute("cx",p[0]);$(i).setAttribute("cy",-p[1]);$(i).setAttribute("r",r)});$("m3").setAttribute("cx",PW[0]);$("m3").setAttribute("cy",-PW[1]);$("m3").setAttribute("r",r*2.5);$("m3").setAttribute("stroke-width",r/4);
+$("gr").setAttribute("opacity",v[2]>80?1:0);$("ocn").setAttribute("opacity",v[2]>80?.7:0);$("sl").setAttribute("opacity",v[2]>5&&v[2]<15?.85:0);$("loc").setAttribute("opacity",v[2]<3?1:0);
+const fs=v[2]/30;$("tx").innerHTML=`<text x="${SAV[0]+r*2}" y="${-SAV[1]+r*2}" font-size="${fs*.55}" opacity="${v[2]<2?1:0}">SAVANNAH</text><text x="${PW[0]+r*2}" y="${-PW[1]-r*2}" font-size="${fs*.55}" opacity="${v[2]<.4?1:0}">PORT WENTWORTH</text>`}
+function fly(to,ms,cb){const f0=vb.slice(),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setVB(f0.map((a,i)=>a+(to[i]-a)*e));if(k<1&&run)requestAnimationFrame(f);else cb&&cb()})(t0)}
+function mapSeq(){setVB(vb);let i=1;(function nx(){if(!run)return;if(i>=steps.length){$("mk").setAttribute("opacity",1);$("fac").setAttribute("opacity",1);
+type($("t1"),"IMPERIAL SUGAR REFINERY",60,()=>{$("t2").textContent="Port Wentworth, Georgia, USA (northwest of Savannah) — February 7, 2008, 7:15 PM EST";setTimeout(toGenie,4500)});return}
+const s=steps[i++];if(i==3)$("gal").firstChild.setAttribute("fill","rgba(255,196,0,.28)");$("lbl").textContent="";fly(s[0],i==2?2500:3200,()=>{$("lbl").textContent=s[1];beep(300+i*80,.2);setTimeout(nx,1300)})})()}
+function toGenie(){run=false;show("s-genie");$("enter").style.display="none";
+type($("gt"),"I am the Spirit of this place.\n\nTonight, a disaster will strike this sugar refinery. Fine sugar dust is gathering in its hidden corners — and sugar dust can explode.\n\nIf it happens, it will cause:\n• A first explosion in one dust-filled area, beneath the silos\n• Workers fleeing in panic\n• A chain of secondary explosions through the whole plant\n• Fires that destroy much of the refinery\n• 16 workers killed and 36 injured — over 50 victims in all, while many others run out alive\n• One worker standing right beside the first blast is thrown back, but gets up and escapes\n\nYou are the Safety Engineer. SWEEP the sugar from the floor and OPEN the wall vents before time runs out.",26,()=>$("enter").style.display="")}
+$("skip").onclick=()=>{run=false;toGenie()};setTimeout(mapSeq,500);$("enter").onclick=()=>{show("s-game");startGame()};
+
+/* ---- GAME ---- */
+const cv=$("cv"),c=cv.getContext("2d"),W=900,H=500,WW=1500,WALL=350,TOP=26,BOT=474;
+const zonesDef=[["Conveyor under silos",830,125,1],["Control-room corner",470,120,0],["Door hallway",480,390,0],["Milling area",960,390,0],["Packaging line",1230,390,0],["Storage bay",1380,220,0]];
+const ventsDef=[[700,TOP-4],[1150,TOP-4],[620,BOT+4],[1100,BOT+4]];
+const FATES=["safe","hurt","dead","safe","safe","hurt","dead","safe","close"],SPF=["safe","hurt","safe","dead","safe","hurt","safe","safe","dead","hurt","safe"];let spT=0,spN=0;
+let Pl,Z,V,Wk,T,keys={},cleaning=false,state="",boom=0,entered=false,msgT=0,parts=[],camx=0,fz=0,last=0,tt=0;
+function say(t,s=4){$("msg").textContent=t;msgT=s}
+function startGame(){Pl={x:60,y:250};Z=zonesDef.map(z=>({n:z[0],x:z[1],y:z[2],k:z[3]?1.3:1,d:z[3]?60+Math.random()*10:30+Math.random()*25,g:Array.from({length:90},()=>[Math.random()*6.28,Math.random(),Math.random()])}));
+V=ventsDef.map(v=>({x:v[0],y:v[1],on:0}));
+Wk=[[560,200,760,200],[900,230,900,300],[1000,200,1100,230],[1150,300,1300,300],[1180,440,1330,440],[500,300,560,420],[1360,260,1400,330],[700,420,850,420],[800,172,860,172]].map((w,i)=>({x:w[0],y:w[1],a:w,t:i*1.3,c:["#ff7a1a","#2b6cff","#2ee08a"][i%3],fate:FATES[i],st:0,born:0,ha:1+Math.random()*1.5,da:2+Math.random()*2.5}));
+T=150;state="play";boom=0;spT=0;spN=0;entered=false;tt=0;camx=0;
+parts=Array.from({length:180},()=>({x:WALL+Math.random()*(WW-WALL),y:30+Math.random()*440,v:Math.random()*8+3}));
+say("Fresh outside air. Walk right into the factory — notice the difference.",6);last=performance.now();requestAnimationFrame(loop)}
+addEventListener("keydown",e=>{const k=e.key.toLowerCase();keys[k]=1;if(k==" ")cleaning=true;if(k=="v")tryVent();if(k.startsWith("arrow")||k==" ")e.preventDefault()});
+addEventListener("keyup",e=>{const k=e.key.toLowerCase();keys[k]=0;if(k==" ")cleaning=false});
+document.querySelectorAll("[data-k]").forEach(b=>{const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();keys[k]=1};["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=0))});
+$("bc").onpointerdown=e=>{e.preventDefault();cleaning=true};["pointerup","pointerleave","pointercancel"].forEach(ev=>$("bc").addEventListener(ev,()=>cleaning=false));
+$("bv").onpointerdown=e=>{e.preventDefault();tryVent()};
+const near=(o,d)=>Math.hypot(Pl.x-o.x,Pl.y-o.y)<d;
+function tryVent(){if(state!="play")return;const v=V.find(v=>!v.on&&near(v,60));if(v){v.on=1;beep(500,.3);say("Wall vent opened — fresh air flows in, dust drifts out.")}else say("Stand next to a closed wall vent (on the top/bottom wall) first.")}
+const avg=()=>Z.reduce((a,z)=>a+z.d,0)/Z.length,mx=()=>Math.max(...Z.map(z=>z.d));
+function loop(now){if(state=="")return;const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;
+if(state=="play")update(dt);else if(state=="boom"){updBoom(dt);if(boom>12){state="";endLose();return}}
+draw();requestAnimationFrame(loop)}
+function update(dt){
+const sp=170*dt;let dx=(keys.arrowright||keys.d||keys.right?1:0)-(keys.arrowleft||keys.a||keys.left?1:0),dy=(keys.arrowdown||keys.s||keys.down?1:0)-(keys.arrowup||keys.w||keys.up?1:0);
+if(dx&&dy){dx*=.707;dy*=.707}let nx=Pl.x+dx*sp,ny=Pl.y+dy*sp;const door=ny>200&&ny<300;
+if(!door&&Math.abs(nx-(WALL+6))<14)nx=Pl.x;
+Pl.x=Math.max(14,Math.min(WW-14,nx));Pl.y=Math.max(TOP+8,Math.min(BOT-8,ny));
+if(!entered&&Pl.x>WALL+60){entered=true;beep(200,.4,"triangle");say("Feel that? The air is thick with sugar dust. Sweep it up and open the wall vents.",6)}
+const vn=V.filter(v=>v.on).length,g=.7*(1-.2*vn);
+Z.forEach(z=>z.d=Math.min(100,z.d+g*z.k*dt));
+const cz=Z.filter(z=>near(z,80)).sort((a,b)=>Math.hypot(Pl.x-a.x,Pl.y-a.y)-Math.hypot(Pl.x-b.x,Pl.y-b.y))[0];
+if(cleaning&&cz){cz.d=Math.max(0,cz.d-45*dt);if(Math.random()<.2)beep(250,.04,"sawtooth")}
+if(msgT>0)msgT-=dt;else if(entered)$("msg").textContent=cz?"Hold SPACE / 🧹 to sweep: "+cz.n:V.some(v=>!v.on&&near(v,60))?"Press V / 🪟 to open this vent":"";
+T-=dt;const m=mx();$("tm").textContent=Math.ceil(T);$("dg").style.width=m+"%";$("vn").textContent=vn;$("cl").textContent=Z.filter(z=>z.d<15).length;
+if(m>=100||T<=0){state="boom";boom=0;fz=Z.indexOf(Z.reduce((a,b)=>b.d>a.d?b:a));Z.forEach(z=>z.ex=null);beep(90,1.5,"sawtooth");$("msg").textContent="";return}
+if(vn==4&&Z.every(z=>z.d<15)){state="";endWin()}
+parts.forEach(p=>{p.x+=p.v*dt*(3+vn*3);p.y+=Math.sin(p.x/40)*dt*6;if(p.x>WW)p.x=WALL});
+Wk.forEach(w=>{w.t+=dt});}
+function wpos(w){const k=(Math.sin(w.t*.7)+1)/2;return[w.a[0]+(w.a[2]-w.a[0])*k,w.a[1]+(w.a[3]-w.a[1])*k]}
+function updBoom(dt){boom+=dt;
+Z.forEach((z,i)=>{const when=i==fz?0:4+Z.filter((q,j)=>j!=fz&&j<i).length*.8;if(z.ex==null&&boom>=when){z.ex=boom;beep(70,.8,"sawtooth")}});
+// flee
+const flee=(o,sp)=>{let tx=o.x>WALL+4?WALL+6:100,ty=o.x>WALL+4?250:250+((o.id||0)%5-2)*25;if(o.x<=WALL+8&&Math.abs(o.y-250)<45)tx=100;const dx=tx-o.x,dy=ty-o.y,d=Math.hypot(dx,dy)||1;if(d>3){const s=sp*dt;o.x+=dx/d*s;o.y+=dy/d*s}};
+const hit=(o,r)=>Z.some(z=>z.ex!=null&&boom-z.ex<1&&Math.hypot(o.x-z.x,o.y-z.y)<r);
+// extra workers keep arriving from deeper inside the plant (from off-screen right)
+if(boom>.6&&boom<8.6&&boom>=spT){spT=boom+.8;const k=spN++,cxc=Math.max(0,Math.min(WW-W,camx));Wk.push({x:cxc+W+40,y:70+Math.random()*360,t:Math.random()*9,c:["#ff7a1a","#2b6cff","#2ee08a"][k%3],fate:SPF[k%SPF.length],st:0,born:boom,ha:1+Math.random()*1.5,da:2+Math.random()*2.5,id:20+k,late:1})}
+Wk.forEach((w,i)=>{if(w.id==null){const p=wpos(w);w.x=p[0];w.y=p[1];w.id=i}
+if(w.st==2)return;const age=boom-w.born;w.t+=dt;
+if(w.fate=="close"){if(w.st==0)w.st=3;if(w.st==3){if(boom<1.6){w.x-=26*dt;w.y+=18*dt}else w.st=1;return}flee(w,105);return}
+if(!w.late&&boom<.4)return;
+if(w.fate=="hurt"){if(w.st==0&&(hit(w,150)||age>w.ha))w.st=1;flee(w,w.st?105:200)}
+else if(w.fate=="dead"){if(w.st==0&&(hit(w,120)||age>w.da)){w.st=2;return}flee(w,185)}
+else flee(w,230)});
+flee(Pl,boom<.4?0:230);
+const tgt=boom<4?Z[fz].x-W/2:620-W/2;camx+=(tgt-camx)*dt*2}
+
+let pdir=1,pph=0,plx=0,ply=0;
+function drawMan(){const dx=Pl.x-plx,dy=Pl.y-ply;plx=Pl.x;ply=Pl.y;const mv=Math.hypot(dx,dy)>.3,up=dy<-.3&&Math.abs(dy)>Math.abs(dx);if(Math.abs(dx)>.2)pdir=dx>0?1:-1;if(mv)pph+=.45;
+const sw=mv?Math.sin(pph)*12:0,bob=mv?Math.abs(Math.sin(pph))*3:Math.sin(tt*2);
+c.save();c.translate(Pl.x,Pl.y+15);c.scale(.22*pdir,.22);c.fillStyle="#0006";c.beginPath();c.ellipse(0,0,30,9,0,0,7);c.fill();c.lineCap="round";
+c.strokeStyle="#27344d";c.lineWidth=15;c.beginPath();c.moveTo(-9,-62);c.lineTo(-9+sw,-12);c.moveTo(9,-62);c.lineTo(9-sw,-12);c.stroke();
+c.fillStyle="#3b2a1a";c.fillRect(-20+sw,-14,26,14);c.fillRect(-6-sw,-14,26,14);c.fillStyle="#9aa1a6";c.fillRect(-2+sw,-14,8,14);c.fillRect(12-sw,-14,8,14);
+c.translate(0,-bob);c.fillStyle="#3a6ea5";c.fillRect(-24,-130,48,72);c.fillStyle="#ff7a1a";c.fillRect(-20,-130,40,72);c.fillStyle="#e8e84a";c.fillRect(-20,-110,40,7);c.fillRect(-20,-92,40,7);
+c.strokeStyle="#3a6ea5";c.lineWidth=11;c.beginPath();c.moveTo(-24,-120);c.lineTo(-29-sw*.7,-78);c.moveTo(24,-120);c.lineTo(29+sw*.7,-78);c.stroke();
+c.fillStyle="#d9a21b";c.beginPath();c.arc(-29-sw*.7,-74,7,0,7);c.arc(29+sw*.7,-74,7,0,7);c.fill();
+c.fillStyle="#e0b08a";c.beginPath();c.arc(0,-152,20,0,7);c.fill();
+if(!up){c.fillStyle="#111";c.beginPath();c.arc(7,-150,2.5,0,7);c.arc(-3,-150,2.5,0,7);c.fill();c.fillStyle="#8fd3ff99";c.fillRect(-8,-156,22,8);c.strokeStyle="#222";c.lineWidth=1.5;c.strokeRect(-8,-156,22,8)}
+c.fillStyle="#f4f4f4";c.beginPath();c.arc(0,-158,23,Math.PI,0);c.fill();c.fillRect(-27,-160,54,6);c.fillStyle="#c9c9c9";c.fillRect(-3,-182,6,22);c.restore()}
+function label(t,x,y){c.fillStyle="#cfd6e2";c.font="12px sans-serif";c.textAlign="center";c.fillText(t,x,y);c.textAlign="left"}
+function worker(x,y,col,carry,t){const b=Math.sin(t*8)*1.5;c.fillStyle="#222";c.fillRect(x-5,y+8,4,8);c.fillRect(x+1,y+8,4,8+b*0);c.fillStyle=col;c.fillRect(x-8,y-4+b,16,14);c.fillStyle="#ffee88";c.fillRect(x-8,y+1+b,16,3);c.fillStyle="#f3c9a0";c.beginPath();c.arc(x,y-10+b,7,0,7);c.fill();c.fillStyle="#ffc400";c.fillRect(x-8,y-19+b,16,6);if(carry){c.fillStyle="#e9dfc4";c.fillRect(x+6,y-2+b,12,9);c.fillStyle="#b9a97a";c.fillRect(x+8,y+1+b,8,2)}}
+function flame(x,y,age){const k=Math.min(1,age/1.5),h=(40+Math.random()*50)*k+20;for(let j=0;j<5;j++){c.fillStyle=j%2?"#ff7a1a":"#ff3b3b";c.beginPath();c.moveTo(x-30+j*15,y+25);c.quadraticCurveTo(x-36+j*15,y-h/2,x-22+j*15,y-h);c.quadraticCurveTo(x-10+j*15,y-h/2,x-14+j*15,y+25);c.fill()}
+const g=c.createRadialGradient(x,y,5,x,y,90*k+10);g.addColorStop(0,"rgba(255,230,120,.8)");g.addColorStop(1,"rgba(255,120,20,0)");c.fillStyle=g;c.beginPath();c.arc(x,y,90*k+10,0,7);c.fill()}
+function draw(){const cx=state=="boom"?Math.max(0,Math.min(WW-W,camx)):Math.max(0,Math.min(WW-W,Pl.x-W/2)),vn=V.filter(v=>v.on).length,amb=avg()*(1-.18*vn);
+c.save();const sh=state=="boom"?(boom>4?9:boom<1?6:2):0;c.translate(-cx+(Math.random()-.5)*sh,(Math.random()-.5)*sh);
+c.fillStyle="#7ac26a";c.fillRect(0,0,WALL,H);c.fillStyle="#bfe6ff";c.fillRect(0,0,WALL,40);c.fillStyle="#caa56a";c.fillRect(0,230,WALL,40);c.fillStyle="#2f7a3a";for(let i=0;i<5;i++){c.beginPath();c.arc(40+i*65,430+(i%2)*20,22,0,7);c.fill()}c.fillStyle="#102";c.font="bold 14px sans-serif";c.fillText("FRESH AIR",20,80);
+c.fillStyle="#454e5e";c.fillRect(WALL,0,WW-WALL,H);c.fillStyle="#3d4554";for(let x=WALL;x<WW;x+=100)c.fillRect(x,0,2,H);
+// walls top/bottom with vents
+c.fillStyle="#8a94a8";c.fillRect(WALL,0,WW,TOP);c.fillRect(WALL,BOT,WW,H-BOT);c.fillStyle="#ffc400";c.fillRect(WALL,TOP,WW,3);c.fillRect(WALL,BOT-3,WW,3);
+V.forEach(v=>{const top=v.y<100,oy=top?0:BOT;c.fillStyle="#1b2230";c.fillRect(v.x-30,oy+3,60,20);
+if(v.on){c.fillStyle="#9fd3ff";c.fillRect(v.x-28,oy+5,56,16);c.strokeStyle="#fff";for(let k=0;k<4;k++){const o=((tt*60+k*18)%60);c.beginPath();c.moveTo(v.x-22+k*14,top?oy+24+o*.5:oy-o*.5);c.lineTo(v.x-22+k*14,top?oy+30+o*.5:oy-6-o*.5);c.stroke()}}
+else{c.strokeStyle="#ff7a1a";for(let k=0;k<4;k++){c.beginPath();c.moveTo(v.x-26,oy+7+k*4);c.lineTo(v.x+26,oy+7+k*4);c.stroke()}}
+if(!entered||near(v,100)){c.fillStyle="#fff";c.font="10px sans-serif";c.textAlign="center";c.fillText(v.on?"OPEN":"VENT (closed)",v.x,top?oy+38:oy-6);c.textAlign="left"}});
+c.fillStyle="#7a8499";c.fillRect(WALL,TOP,12,174);c.fillRect(WALL,300,12,174);c.fillStyle="#ffc400";c.fillRect(WALL,200,12,4);c.fillRect(WALL,296,12,4);
+// silos
+for(let i=0;i<5;i++){const x=620+i*100;const g=c.createLinearGradient(x,0,x+60,0);g.addColorStop(0,"#6c7a90");g.addColorStop(.5,"#b9c3d3");g.addColorStop(1,"#6c7a90");c.fillStyle=g;c.fillRect(x,TOP+2,60,64);c.fillStyle="#58667c";c.beginPath();c.ellipse(x+30,TOP+66,30,6,0,0,7);c.fill();c.fillStyle="#fff";c.font="9px sans-serif";c.fillText("SUGAR",x+14,TOP+40)}
+c.fillStyle="#222";c.fillRect(600,100,460,40);c.fillStyle="#555";const off=(tt*40)%24;for(let x=604-24+off;x<1056;x+=24)if(x>600)c.fillRect(x,106,12,28);
+c.fillStyle="#e9dfc4";for(let i=0;i<6;i++){const x=600+((tt*40+i*80)%460);c.fillRect(x,108,18,22)}
+label("Silos / Conveyor",830,152);
+c.fillStyle="#2b3544";c.fillRect(420,40,100,70);c.fillStyle="#5fa8ff";c.fillRect(430,50,40,20);c.fillStyle="#ffc400";c.fillRect(480,52,30,6);label("Control room",470,36);
+c.fillStyle="#4a5568";c.fillRect(1130,330,200,100);c.fillStyle="#e9dfc4";for(let i=0;i<4;i++)c.fillRect(1140+i*45+((tt*30)%8),345,30,22);c.fillStyle="#ff7a1a";c.fillRect(1130,430,200,6);label("Packaging line",1230,324);
+c.fillStyle="#5b6578";c.fillRect(900,330,120,100);c.fillStyle="#9aa6ba";c.save();c.translate(960,380);c.rotate(tt*2);c.fillRect(-26,-4,52,8);c.fillRect(-4,-26,8,52);c.restore();label("Sugar mill",960,324);
+c.fillStyle="#6a5a44";c.fillRect(1330,170,140,100);c.fillStyle="#e9dfc4";for(let r=0;r<2;r++)for(let k=0;k<4;k++)c.fillRect(1338+k*33,178+r*40,28,30);label("Sugar storage",1400,164);
+c.fillStyle="#ffc400";c.fillRect(WALL+30,200,6,100);for(let y=204;y<296;y+=18){c.fillStyle="#222";c.fillRect(WALL+30,y,6,8)}
+// sugar spills + zone bars
+Z.forEach(z=>{const r=30+z.d*.55,n=Math.floor(z.d*.9);c.fillStyle="rgba(250,245,225,.9)";for(let i=0;i<n&&i<90;i++){const q=z.g[i],rr=q[1]*r;c.fillRect(z.x+Math.cos(q[0])*rr,z.y+Math.sin(q[0])*rr*.7,2+q[2]*3,2+q[2]*2)}
+const gr=c.createRadialGradient(z.x,z.y,2,z.x,z.y,r);gr.addColorStop(0,`rgba(240,225,185,${.1+z.d/200})`);gr.addColorStop(1,"rgba(240,225,185,0)");c.fillStyle=gr;c.beginPath();c.arc(z.x,z.y,r,0,7);c.fill();
+c.fillStyle="#000a";c.fillRect(z.x-25,z.y-r*.7-14,50,7);c.fillStyle=z.d<15?"#2ee08a":z.d<60?"#ffc400":"#ff3b3b";c.fillRect(z.x-25,z.y-r*.7-14,50*(1-z.d/100),7)});
+// workers
+Wk.forEach(w=>{if(state!="boom"){const p=wpos(w);w.x=p[0];w.y=p[1]}const ly=w.st==2||w.st==3;
+if(ly){c.save();c.translate(w.x,w.y+8);c.rotate(1.45);c.translate(-w.x,-(w.y+8))}
+worker(w.x,w.y,w.st==2?"#6b6f78":w.c,state=="play"&&Math.sin(w.t*.7)>0,w.t);if(ly)c.restore();
+if(w.st==1){c.fillStyle="#ff3b3b";c.fillRect(w.x-2,w.y-36,4,12);c.fillRect(w.x-6,w.y-32,12,4)}});
+c.fillStyle=`rgba(235,215,160,${.2+amb/180})`;parts.forEach(p=>c.fillRect(p.x,p.y,2.5,2.5));
+c.fillStyle=`rgba(205,175,95,${amb/100*.4})`;c.fillRect(WALL+12,0,WW,H);
+drawMan();
+if(cleaning&&state=="play"){c.fillStyle="#fff8";c.beginPath();c.arc(Pl.x+16,Pl.y+4,8,0,7);c.fill()}
+if(state=="boom"){Z.forEach(z=>{if(z.ex!=null){flame(z.x,z.y,boom-z.ex);c.fillStyle=`rgba(40,40,40,.5)`;for(let i=0;i<3;i++){c.beginPath();c.arc(z.x-30+i*30,z.y-70-((boom-z.ex)*30)%120,28,0,7);c.fill()}}});
+const e=Z[fz].ex||0;if(boom-e<.25){c.fillStyle="rgba(255,255,255,.9)";c.fillRect(cx,0,W,H)}
+if(boom>4){c.fillStyle=`rgba(30,10,0,${Math.min(.5,(boom-4)/10)})`;c.fillRect(cx,0,W,H)}}
+c.restore();
+if(state=="boom"){c.fillStyle="#ff3b3b";c.font="bold 30px sans-serif";c.textAlign="center";c.fillText(boom<4?"⚠ EXPLOSION — "+Z[fz].n.toUpperCase()+"! RUN!":"CHAIN REACTION — THE WHOLE REFINERY",W/2,50);c.textAlign="left";
+if(boom>1.6&&boom<5){c.fillStyle="#fff";c.font="bold 16px sans-serif";c.textAlign="center";c.fillText("A worker beside the blast is thrown back — he gets up and limps out!",W/2,78);c.textAlign="left"}
+const pr=Math.max(0,Math.min(1,(boom-.5)/10)),kl=Math.round(16*pr),ij=Math.round(36*pr);c.fillStyle="#000b";c.fillRect(W-262,H-78,254,70);c.textAlign="right";c.fillStyle="#ff3b3b";c.font="bold 18px sans-serif";c.fillText("Killed: "+kl+" / 16",W-16,H-54);c.fillStyle="#ffc400";c.fillText("Injured: "+ij+" / 36",W-16,H-32);c.fillStyle="#cfd6e2";c.font="11px sans-serif";c.fillText("Only some workers fit in the frame",W-16,H-14);c.textAlign="left"}
+if(state=="play"&&mx()>70&&Math.floor(performance.now()/300)%2){c.strokeStyle="#ff3b3b";c.lineWidth=8;c.strokeRect(0,0,W,H)}}
+
+function endWin(){show("s-end");$("endbox").innerHTML=`<span class="cn">Case Study complete</span><div class="banner good">&#10004; Factory saved</div><p style="max-width:560px">You noticed the sugar dust, swept every hazard zone and opened the wall vents. The refinery is safe and workers leave their shift unharmed.</p><div class="card"><span class="k">Preventive simulation</span><br>Lessons: treat combustible dust as a serious hazard, keep up housekeeping, design and maintain equipment properly, never ignore warnings, and train workers.</div><div class="row" style="justify-content:center"><button class="y" onclick="again()">Play again</button><a class="hm" href="case_studies.html">&#9776; Case Studies</a></div>`;[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.3),i*200))}
+function endLose(){show("s-end");$("endbox").innerHTML=`<span class="cn">Case Study outcome</span><div class="banner bad">Safety failure &ndash; historical disaster</div><div class="card"><span class="k">Incident report</span><p>On February 7, 2008, the Imperial Sugar refinery in Port Wentworth, Georgia suffered a devastating dust explosion and fire. A first explosion occurred inside a recently enclosed conveyor beneath the silos, disturbing accumulated dust; secondary explosions and fires followed and damaged much of the facility. The exact ignition source was not conclusively established.</p><p><b>16 workers lost their lives and 36 were injured</b>.</p><p class="sub">This is a historical educational reconstruction, not a claim that your actions caused the real accident.</p></div><div class="row" style="justify-content:center"><button class="p" onclick="again()">Try again</button><a class="hm" href="case_studies.html">&#9776; Case Studies</a></div>`}
+function again(){show("s-game");startGame()}
+
+const FSE=document.documentElement,fsOK=!!(FSE.requestFullscreen||FSE.webkitRequestFullscreen);
+if(!fsOK)$("fsb").style.display="none";
+$("fsb").onclick=()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{(FSE.requestFullscreen||FSE.webkitRequestFullscreen).call(FSE)}}catch(e){}};
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{$("fsb").innerHTML=(document.fullscreenElement||document.webkitFullscreenElement)?"&#x2715; Exit fullscreen":"&#x26F6; Fullscreen"}));
+try{localStorage.setItem("sm_last","suger.html")}catch(e){}
+</script>
+<script>(function(){const cv=document.getElementById('fx'),x=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let w,h,d,on=true,M={x:-999,y:-999,a:0},S=[],raf=0;
+try{on=localStorage.getItem('sm_fx')!='0'&&!rm}catch(e){on=!rm}
+const GAP=44,mk=(px,py,burst)=>{const a=burst?Math.random()*6.283:-1.57+(Math.random()-.5)*.8,v=burst?1.5+Math.random()*4:.3+Math.random()*.7;return{x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:burst?1:2+Math.random(),b:burst,c:Math.random()<.7?'242,183,5':'255,122,26'}};
+function size(){d=Math.min(2,devicePixelRatio||1);w=innerWidth;h=innerHeight;cv.width=w*d;cv.height=h*d;x.setTransform(d,0,0,d,0,0)}
+function seed(){S=S.filter(p=>p.b);for(let i=0;i<Math.round(w*h/26000);i++){const p=mk(Math.random()*w,Math.random()*h,false);p.l=Math.random()*3;S.push(p)}}
+function frame(t){x.clearRect(0,0,w,h);M.a*=.96;
+for(let gx=GAP/2;gx<w;gx+=GAP)for(let gy=GAP/2;gy<h;gy+=GAP){const dx=gx-M.x,dy=gy-M.y,dd=Math.hypot(dx,dy),n=dd<170?1-dd/170:0,o=dd>0&&dd<170?n*9:0,px=gx+dx/dd*o||gx,py=gy+dy/dd*o||gy;
+x.fillStyle=n?`rgba(242,183,5,${.18+n*.8})`:'rgba(154,161,166,.16)';x.beginPath();x.arc(px,py,1.3+n*2.4,0,7);x.fill()}
+const sweep=(t*.03)%(w+400)-200;x.fillStyle='rgba(242,183,5,.035)';x.beginPath();x.moveTo(sweep,0);x.lineTo(sweep+90,0);x.lineTo(sweep-50,h);x.lineTo(sweep-140,h);x.fill();
+for(let i=S.length-1;i>=0;i--){const p=S[i],dx=p.x-M.x,dy=p.y-M.y,dd=Math.hypot(dx,dy);if(dd<130&&dd>0){p.vx+=dx/dd*.12;p.vy+=dy/dd*.12}
+if(p.b)p.vy+=.08;p.vx*=p.b?.985:.995;p.vy*=p.b?.985:.995;p.x+=p.vx;p.y+=p.vy;p.l-=p.b?.018:.003;
+if(p.l<=0||p.y<-20||p.x<-20||p.x>w+20||p.y>h+20){if(p.b){S.splice(i,1)}else Object.assign(p,mk(Math.random()*w,h+10,false));continue}
+const al=Math.min(1,p.l);x.strokeStyle=`rgba(${p.c},${al*.8})`;x.lineWidth=p.b?2:1.4;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*4,p.y-p.vy*4);x.stroke()}
+if(M.a>.02){const g=x.createRadialGradient(M.x,M.y,0,M.x,M.y,200);g.addColorStop(0,`rgba(242,183,5,${.1*M.a})`);g.addColorStop(1,'rgba(242,183,5,0)');x.fillStyle=g;x.fillRect(M.x-200,M.y-200,400,400)}
+raf=on&&!document.hidden?requestAnimationFrame(frame):0}
+function run(){cancelAnimationFrame(raf);if(on){raf=requestAnimationFrame(frame)}else x.clearRect(0,0,w,h);document.getElementById('fxb').textContent='Background: '+(on?'On':'Off')}
+addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY;M.a=1});
+addEventListener('pointerdown',e=>{if(!on||e.target.closest('a,button,input,summary,#cv,#mapbox,.panel,.modal,.card,.top,.hud'))return;for(let i=0;i<26;i++)S.push(mk(e.clientX,e.clientY,true))});
+addEventListener('resize',()=>{size();seed()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on&&!raf)run()});
+document.getElementById('fxb').onclick=()=>{on=!on;try{localStorage.setItem('sm_fx',on?'1':'0')}catch(e){}run()};
+size();seed();run()})();</script></body></html>

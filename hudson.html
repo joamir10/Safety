@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Miracle on the Hudson – The Journey of Flight 1549</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--bg:#16181a;--pn:#202428;--ln:#3a4046;--ye:#f2b705;--gr:#2f9e5b;--rd:#d63a2f;--nv:#0d3b66;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;font:17px/1.45 Barlow,Segoe UI,Arial,sans-serif;color:var(--nv);background:linear-gradient(#7ec8ff,#d9f0ff 60%,#f4fbff)}
+.top{background:repeating-linear-gradient(-45deg,var(--ye) 0 14px,#111 14px 28px);padding:4px 0}.top>div{background:var(--bg);color:#e8e6df;padding:5px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cn{font:700 12px "Barlow Condensed";letter-spacing:2px;text-transform:uppercase;color:var(--ye)}h1{margin:0;font:700 20px "Barlow Condensed";text-transform:uppercase}
+a.b,button{font:inherit;cursor:pointer;touch-action:manipulation}a.b{background:var(--pn);color:#e8e6df;border:1px solid var(--ln);padding:6px 12px;border-radius:6px;text-decoration:none}
+#app{flex:1;overflow:auto;padding:12px;max-width:900px;width:100%;margin:0 auto;position:relative}
+.cl{position:fixed;font-size:64px;opacity:.55;animation:dr 40s linear infinite;pointer-events:none;top:14%}.cl.b2{top:34%;font-size:44px;animation-duration:60s;animation-delay:-20s}@keyframes dr{from{left:-90px}to{left:100%}}
+h2{margin:6px 0;font:700 30px "Barlow Condensed";line-height:1.1}.card,.pn2{background:#fff;border-radius:22px;box-shadow:0 6px 0 #0d3b6622;padding:16px;margin:10px 0;animation:in .4s}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.big{width:100%;aspect-ratio:5/2;border-radius:22px;background-size:100% 100%;border:4px solid #fff;box-shadow:0 6px 0 #0d3b6622}
+.go{display:block;margin:14px auto;background:var(--ye);color:#111;border:0;border-bottom:6px solid #a77c00;border-radius:40px;padding:16px 38px;font:700 28px "Barlow Condensed";text-transform:uppercase;animation:pu 1.6s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.06)}}
+.go.s{font-size:20px;padding:10px 26px;animation:none}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pbar{flex:1 1 120px;height:14px;background:#fff;border-radius:8px;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--ye));transition:width .6s}
+.stars{font-weight:700;background:#fff;border-radius:20px;padding:2px 12px}
+.pz{display:flex;aspect-ratio:5/2;width:210px;border-radius:8px;transition:gap .8s}.pz.big2{width:100%;border-radius:18px;gap:0}.pz i{flex:1;background-size:500% 100%;border:2px dashed #fff9;transition:transform .9s,opacity .5s}.pz i.on{border:0;opacity:1}.pz i:not(.on){opacity:.25;background-image:none!important;background:#fff}
+.pz i.pop{animation:pp .7s}@keyframes pp{from{transform:scale(2.4) rotate(-12deg)}}
+.pic{font-size:72px;line-height:1;text-align:center}.q{font:700 24px "Barlow Condensed";text-align:center;margin:4px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ct{background:#eaf6ff;border:3px solid #bfe0fb;border-radius:20px;padding:14px 8px;text-align:center;font:700 19px "Barlow Condensed";color:var(--nv);transition:transform .15s}.ct:hover:not(:disabled){transform:translateY(-4px) scale(1.03);border-color:var(--ye)}.ct span{display:block;font-size:60px;line-height:1.1}
+.ct.ok{background:#d5f5e3;border-color:var(--gr)}.ct.bad{background:#fde0dd;border-color:var(--rd);animation:sh .35s}.ct.sel{border-color:var(--ye);background:#fff6d6}.ct.tx{font:600 17px Barlow;display:flex;align-items:center;justify-content:center;gap:8px;min-height:84px}.ct.tx span{font-size:34px}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fb{margin-top:10px;border-radius:14px;padding:10px 14px;background:#fff6d6;border-left:6px solid var(--ye)}.fb.ok{background:#d5f5e3;border-color:var(--gr)}.fb.no{background:#fde0dd;border-color:var(--rd)}
+.tag{display:inline-block;font:700 12px Barlow;border-radius:10px;padding:1px 9px;margin-right:6px;background:#0d3b66;color:#fff}.tag.f{background:#a77c00}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}.hint{background:#fff;border:2px solid #bfe0fb;border-radius:20px;padding:6px 16px;color:var(--nv)}
+.badge{display:inline-block;background:linear-gradient(#ffd75e,#f2b705);border:5px solid #a77c00;border-radius:50%;width:150px;height:150px;font:700 22px/1.05 "Barlow Condensed";text-align:center;padding-top:42px;color:#5a4300;animation:in .8s}
+.fact{background:#eaf6ff;border-radius:14px;padding:8px 12px;margin:8px 0;border-left:6px solid var(--nv)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.area{position:relative;height:210px;border-radius:18px;overflow:hidden;background:linear-gradient(#7ec8ff,#d9f0ff);margin:8px 0}.area.run{background:linear-gradient(#7ec8ff 70%,#555 70%)}.area.river{background:linear-gradient(#bfe6ff 25%,#2e86c9 25%)}
+.pl{position:absolute;font-size:56px;top:48%;line-height:1;transition:left .3s}.sk{position:absolute;font-size:42px;background:none;border:0;padding:4px;line-height:1}.sk.fl{top:35%;animation:fy 7s linear infinite alternate}@keyframes fy{from{left:-4%}to{left:82%}}.sk.bad{animation:sh .35s}.sk.bt{font-size:50px}
+</style></head><body>
+<div class="top"><div><span><span class="cn">Game Chapter</span><h1>Miracle on the Hudson &ndash; The Journey of Flight 1549</h1></span><span style="margin-left:auto"><a class="b" href="index.html">&#8962; Home</a> <a class="b" href="case_studies.html">&#9776; Case Studies</a></span></div></div>
+<i class="cl">☁️</i><i class="cl b2">☁️</i>
+<main id="app"></main>
+<script>
+const $=i=>document.getElementById(i),A=$("app");
+const SC=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 200'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#6bb9f5'/><stop offset='1' stop-color='#d9f0ff'/></linearGradient><linearGradient id='r' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2e86c9'/><stop offset='1' stop-color='#17588f'/></linearGradient></defs><rect width='500' height='200' fill='url(#s)'/><circle cx='430' cy='36' r='20' fill='#fff3b0'/><g fill='#7d90a3'><rect x='20' y='70' width='26' height='50'/><rect x='52' y='52' width='22' height='68'/><rect x='80' y='78' width='30' height='42'/><rect x='116' y='40' width='20' height='80'/><rect x='360' y='62' width='28' height='58'/><rect x='394' y='46' width='24' height='74'/><rect x='424' y='74' width='34' height='46'/><rect x='464' y='58' width='26' height='62'/></g><rect y='120' width='500' height='80' fill='url(#r)'/><g stroke='#ffffff66' stroke-width='2' fill='none'><path d='M20 150h60M150 170h70M300 160h80M410 180h70M40 185h50'/></g><g><ellipse cx='250' cy='128' rx='72' ry='12' fill='#fff'/><path d='M232 126l-34 22 36 0 22-16zM262 126l40 20-30 1-20-14z' fill='#e9eef2'/><path d='M312 126l22-26 8 2-8 28z' fill='#d63a2f'/><path d='M180 128h140' stroke='#0d3b66' stroke-width='2'/><g fill='#0d3b66'><circle cx='214' cy='124' r='2'/><circle cx='226' cy='124' r='2'/><circle cx='238' cy='124' r='2'/><circle cx='250' cy='124' r='2'/><circle cx='262' cy='124' r='2'/><circle cx='274' cy='124' r='2'/></g></g><g><path d='M70 152h64l-8 14h-48z' fill='#f2b705'/><rect x='84' y='142' width='36' height='10' fill='#fff'/><path d='M370 158h64l-8 14h-48z' fill='#d63a2f'/><rect x='384' y='148' width='36' height='10' fill='#fff'/><path d='M200 168h38l-5 9h-28z' fill='#fff'/><path d='M300 172h34l-5 8h-24z' fill='#f2b705'/></g></svg>`;
+const U=`url("data:image/svg+xml,${encodeURIComponent(SC)}")`;
+const pz=(n,last,big)=>`<div class="pz${big?" big2":""}" id="${big?"fin":"tr"}">${[0,1,2,3,4].map(i=>`<i class="${i<n?"on":""}${i==last?" pop":""}" style="background-image:${U};background-position:${i*25}% 0"></i>`).join("")}</div>`;
+const ST=[
+{n:"Takeoff",pic:"🛫",q:"Tap the throttle to speed down the runway!",h:"Just keep tapping the big yellow button.",e:"Yes! On January 15, 2009, US Airways Flight 1549, an Airbus A320, took off from New York's LaGuardia Airport bound for Charlotte, North Carolina."},
+{n:"Spot the geese",pic:"🦆",q:"Something is in the sky. Tap the flock of birds!",h:"They are the ones that move across the sky.",e:"A flock of Canada geese hit the aircraft shortly after takeoff. Both engines lost thrust, so they could no longer push the plane forward."},
+{n:"Pick the landing",pic:"🗺️",q:"No engine power! Where can the plane land safely?",h:"Which place is close and has no buildings in the way?",e:'<span class="tag">Real history</span>Captain Chesley Sullenberger and First Officer Jeffrey Skiles decided airports were too far to reach and chose to land on the Hudson River. <span class="tag f">Game</span>The map and cards are simplified.'},
+{n:"Glide to the river",pic:"🪂",q:"Hold the screen to lift the nose. Let go to sink. Clear the city, then touch down gently on the river.",h:"Hold to keep the sink meter green until you pass the city. A soft landing is a green or yellow meter.",e:'<span class="tag f">Game</span>This glide is a simple game, not a flight simulator. <span class="tag">Real history</span>The aircraft landed on the Hudson River beside New York City.'},
+{n:"Rescue mission",pic:"🚤",q:"Tap each boat to send it to the aircraft!",h:"There are four boats: tap every one.",e:"All 155 people aboard survived. Passengers waited on the wings and in inflatable slide-rafts, nearby ferries reached the aircraft within minutes, and Coast Guard, police and fire teams joined the rescue."}];
+const st={c:0,stars:0,n:0,tried:0,k:0};
+const hud=p=>`<div class="bar"><b>${p?"Piece "+st.n+" earned!":"Level "+(st.c+1)+" of 5"}</b><div class="pbar"><i style="width:${st.n/5*100}%"></i></div><span class="stars">⭐ ${st.stars}</span></div>${pz(st.n,p?st.n-1:-1)}`;
+function intro(){st.c=st.n=st.stars=0;A.innerHTML=`<div class="big" style="background-image:${U}"></div><div class="card" style="text-align:center"><h2 style="font-size:42px">Miracle on the Hudson</h2><h2 style="font-size:26px">The Journey of Flight 1549</h2><p>An ordinary flight. An unexpected emergency. An extraordinary landing. Play five tiny levels to fly the journey.</p><button class="go" onclick="lv()">Start journey</button><p style="font-size:14px">Click or tap only. Based on the real flight of January 15, 2009.</p></div>`}
+const area=[()=>`<div class="area run"><div id="pl" class="pl" style="left:4%">✈️</div></div><div class="pbar"><i id="mt" style="width:0"></i></div><div class="row"><button class="go s" onclick="thr()">🚀 Throttle!</button></div>`,
+()=>`<div class="area" id="ar">${[["☁️",10,18],["🪁",32,60],["☁️",58,12],["🎈",76,55],["✈️",88,30]].map(p=>`<button class="sk" style="left:${p[1]}%;top:${p[2]}%" onclick="wr(this)">${p[0]}</button>`).join("")}<button class="sk fl" onclick="win()">🦆🦆🦆</button></div>`,
+()=>`<div class="cards">${[["🛫","Back to LaGuardia"],["🛬","Teterboro airport"],["🌊","Land on the Hudson River"]].map((o,i)=>`<button class="ct" onclick="pk(this,${i})"><span>${o[0]}</span>${o[1]}</button>`).join("")}</div>`,
+()=>`<canvas id="cv" width="800" height="360" style="width:100%;border-radius:18px;touch-action:none;background:#7ec8ff"></canvas><div class="row"><button class="go s" id="sg" onclick="fly()">▶ Start gliding</button></div>`,
+()=>`<div class="area river" id="ar"><div class="pl" style="left:44%;top:30%">✈️</div>${[["⛴️",4,10],["⛴️",84,8],["🚤",6,66],["🚒",84,62]].map(p=>`<button class="sk bt" style="left:${p[1]}%;top:${p[2]}%" onclick="sd(this)">${p[0]}</button>`).join("")}</div><p class="sub" id="cnt">Boats sent: 0 / 4</p>`];
+function lv(){const c=ST[st.c];st.tried=0;st.k=0;cancelAnimationFrame(st.raf);
+A.innerHTML=`${hud()}<div class="card"><div class="pic">${c.pic}</div><h2 style="text-align:center">${c.n}</h2><div class="q">${c.q}</div>${area[st.c]()}<div class="row"><button class="hint" onclick="$('fb').className='fb';$('fb').innerHTML='💡 ${c.h}'">💡 Hint</button></div><div id="fb"></div></div>`}
+function win(){const c=ST[st.c];if(!st.tried)st.stars++;st.n++;cancelAnimationFrame(st.raf);const cd=A.querySelector(".card");A.innerHTML=hud(1)+cd.outerHTML;
+document.querySelectorAll(".card button:not(.hint)").forEach(b=>b.disabled=1);$("fb").className="fb ok";$("fb").innerHTML=`<b>${st.tried?"Well done!":"⭐ First try!"}</b> ${c.e}`;
+$("fb").insertAdjacentHTML("afterend",`<div class="row"><button class="go s" onclick="${st.c<4?"st.c++;lv()":"end()"}">${st.c<4?"Next level":"Complete the picture"}</button></div>`)}
+const no=m=>{st.tried=1;$("fb").className="fb no";$("fb").textContent=m};
+function thr(){const p=$("pl");st.k++;$("mt").style.width=st.k/8*100+"%";p.style.left=4+st.k*9+"%";if(st.k==8){p.style.transition="all 1s";p.style.top="-10%";p.style.left="92%";setTimeout(win,1100)}}
+function wr(b){b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),400);no("That is not the flock. Look for the birds!")}
+function pk(b,i){if(i==2){b.classList.add("ok");win()}else{b.classList.add("bad");b.disabled=1;no(i?"Too far to reach without engine power. Try another place.":"The crew judged that was too far to reach. Try another place.")}}
+function sd(b){if(b.dataset.s)return;b.dataset.s=1;b.style.left="46%";b.style.top="46%";b.style.transition="all 1.4s";b.classList.add("ok");$("cnt").textContent="Boats sent: "+(++st.k)+" / 4";if(st.k==4)setTimeout(win,1600)}
+/* glide mini-game */
+const BL=[[150,50,250],[210,40,225],[270,60,262],[350,40,212],[410,60,252]],RV=480,WY=312;
+function fly(){const cv=$("cv"),x=cv.getContext("2d");$("sg").style.display="none";$("fb").textContent="";let g={x:10,y:60,v:.6,h:0,f:st.f||0};
+cv.onpointerdown=e=>{g.h=1;e.preventDefault()};cv.onpointerup=cv.onpointerleave=()=>g.h=0;
+const dead=m=>{cancelAnimationFrame(st.raf);st.f=(st.f||0)+1;no(m+(st.f>1?" Easier sinking is now on.":""));$("sg").style.display="";$("sg").textContent="↺ Try again"};
+function draw(){x.clearRect(0,0,800,360);let s=x.createLinearGradient(0,0,0,300);s.addColorStop(0,"#6bb9f5");s.addColorStop(1,"#d9f0ff");x.fillStyle=s;x.fillRect(0,0,800,360);
+x.fillStyle="#7d90a3";BL.forEach(b=>x.fillRect(b[0],b[2],b[1],360-b[2]));x.fillStyle="#2e86c9";x.fillRect(RV,WY,320,60);x.fillStyle="#6b7f95";x.fillRect(0,330,RV,30);
+x.fillStyle="#fff";x.save();x.translate(g.x,g.y);x.rotate(g.v/8);x.beginPath();x.ellipse(0,0,22,6,0,0,7);x.fill();x.fillStyle="#e9eef2";x.beginPath();x.moveTo(-4,0);x.lineTo(-14,-14);x.lineTo(6,0);x.moveTo(-4,2);x.lineTo(-14,14);x.lineTo(6,2);x.fill();x.fillStyle="#d63a2f";x.fillRect(-24,-12,6,12);x.restore();
+x.fillStyle=g.v>1?"#d63a2f":g.v>.6?"#f2b705":"#2f9e5b";x.fillRect(740,20,30,Math.max(4,g.v*30));x.strokeStyle="#0d3b66";x.strokeRect(740,20,30,72);x.fillStyle="#0d3b66";x.font="12px Barlow";x.fillText("speed",734,108)}
+(function loop(){g.x+=1.5;g.v+=(g.f>1?.005:.008);if(g.h)g.v-=.03;g.v=Math.max(-.8,Math.min(2.4,g.v));g.y+=g.v;if(g.y<12){g.y=12;g.v=Math.max(g.v,0)}draw();
+if(BL.some(b=>g.x>b[0]-8&&g.x<b[0]+b[1]+8&&g.y+8>b[2]))return dead("Too low over the city! Hold to lift the nose.");
+if(g.x<RV&&g.y>322)return dead("You came down before the river.");
+if(g.x>=RV&&g.y>=WY){return g.v<=1.5?win():dead("Too steep! Ease the nose up before touching down.")}
+st.raf=requestAnimationFrame(loop)})()}
+function end(){const F=["When: On January 15, 2009, US Airways Flight 1549, an Airbus A320, took off from New York's LaGuardia Airport.","Where: The aircraft landed on the Hudson River beside New York City.","Cause: A flock of Canada geese hit the aircraft shortly after takeoff and both engines lost thrust.","Crew response: Captain Chesley Sullenberger and First Officer Jeffrey Skiles chose to land on the river.","Survival: All 155 people aboard survived, helped by ferries and rescue boats that reached them within minutes."];
+A.innerHTML=`<div class="card" style="text-align:center"><div class="bar"><b>All pieces found!</b><div class="pbar"><i style="width:100%"></i></div><span class="stars">⭐ ${st.stars} / 5</span></div><div id="fw"></div><h2 style="font-size:34px;margin-top:12px">CONGRATULATIONS! YOU HAVE DISCOVERED THE MIRACLE ON THE HUDSON.</h2><div class="badge">HUDSON<br>HERO</div></div><div class="card"><h2>Five facts</h2>${F.map(f=>`<div class="fact">${f}</div>`).join("")}<p style="font-size:14px">The picture is a simple illustration, not a photograph of the event.</p><div class="row"><button class="go s" onclick="intro()">↺ Play again</button></div></div>`;
+$("fw").innerHTML=pz(5,-1,1);const f=$("fin");f.style.gap="16px";f.querySelectorAll("i").forEach((p,i)=>p.style.transform=`translate(${(i-2)*12}px,${i%2?-40:40}px) rotate(${(i-2)*9}deg)`);
+setTimeout(()=>{f.style.gap="0";f.querySelectorAll("i").forEach(p=>p.style.transform="none")},900)}
+intro();
+</script></body></html>

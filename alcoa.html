@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alcoa Vancouver – The Safety Decision Challenge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#16181a;--pn:#202428;--ln:#3a4046;--tx:#e8e6df;--mu:#9aa1a6;--ye:#f2b705;--rd:#d63a2f;--gr:#2f9e5b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:15px/1.45 Barlow,Segoe UI,Arial,sans-serif}
+.top{background:repeating-linear-gradient(-45deg,var(--ye) 0 14px,#111 14px 28px);padding:4px 0}.top>div{background:var(--bg);padding:5px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cn{font:700 12px "Barlow Condensed",Arial;letter-spacing:2px;text-transform:uppercase;color:var(--ye)}h1{margin:0;font:700 22px "Barlow Condensed",Arial;text-transform:uppercase}
+button,a.b{font:inherit;background:var(--pn);color:var(--tx);border:1px solid var(--ln);padding:8px 14px;border-radius:6px;cursor:pointer;text-decoration:none;touch-action:manipulation}button:hover:not(:disabled){border-color:var(--ye)}button:disabled{cursor:default;opacity:.8}button.y{background:var(--ye);color:#111;font-weight:700}
+button:focus-visible,select:focus-visible{outline:2px solid var(--ye);outline-offset:2px}
+#hud{display:flex;gap:8px;align-items:center;padding:6px 10px;flex-wrap:wrap}.st{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ye);padding:2px 10px;font-weight:600}.st.lo{border-left-color:var(--rd);color:#ff8a80}
+#pb{flex:1 1 120px;height:12px;background:#000;border:1px solid var(--ln);border-radius:6px;overflow:hidden}#pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gr),var(--ye));transition:width .8s}
+#app{flex:1;overflow:auto;padding:6px 10px 24px;max-width:960px;width:100%;margin:0 auto}
+h2{margin:6px 0;font:700 28px "Barlow Condensed";color:var(--ye);text-transform:uppercase}h3,h4{margin:8px 0 4px;font:700 19px "Barlow Condensed";text-transform:uppercase}.sub{color:var(--mu);font-size:13px}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:10px 0;animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.chip{display:inline-block;font:700 12px Barlow;padding:1px 8px;border-radius:10px;margin-right:6px;background:#3a2f00;color:var(--ye);border:1px solid var(--ye)}.chip.g{background:#12301f;color:#7be0a4;border-color:var(--gr)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.g2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.g{display:grid;gap:8px}.g button{text-align:left}
+.cd{background:#181a1c;border-left:4px solid var(--ye);padding:6px 10px;margin:6px 0;animation:sl .4s}.cd.f{border-color:var(--gr)}.cd.u{border-color:var(--rd)}@keyframes sl{from{transform:translateX(40px);opacity:0}}
+.ok{border-color:var(--gr)!important;background:#12301f!important}.bad{border-color:var(--rd)!important;background:#3a1512!important;animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.scene{position:relative;container-type:inline-size;aspect-ratio:2/1;border:2px solid var(--ln);border-radius:10px;overflow:hidden;background:linear-gradient(#0000 66%,#14171a 66%,#14171a 68%,#3b3f43 68%),repeating-linear-gradient(90deg,#0000 0 110px,#ffffff0a 110px 114px),linear-gradient(#2d3a46,#1c2229)}
+.scene .w{position:absolute;top:7%;width:13%;height:16%;background:#f2b70522;border:2px solid #4a5258}.scene .p{position:absolute;top:30%;left:0;right:0;height:3%;background:linear-gradient(#6b747b,#3a4046)}
+.scene .fl{position:absolute;bottom:0;left:0;right:0;height:32%;background:repeating-linear-gradient(-45deg,#f2b70518 0 14px,#0000 14px 28px)}
+.obj{position:absolute;transform:translate(-50%,-50%);font-size:clamp(26px,6cqw,56px);line-height:1;background:none;border:0;padding:4px;text-align:center;animation:gl 1.8s ease-in-out infinite alternate}.obj:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.12);border:0}
+.obj small{display:block;font:700 11px Barlow;background:#000b;color:#fff;border-radius:4px;padding:1px 6px;margin-top:3px;white-space:nowrap}.obj.hid{opacity:.5}
+.obj:disabled{animation:none;opacity:1}.obj.s{filter:drop-shadow(0 0 8px var(--gr))}.obj.u{filter:drop-shadow(0 0 8px var(--rd))}.obj.i{filter:drop-shadow(0 0 8px var(--ye))}
+@keyframes gl{from{filter:drop-shadow(0 0 3px #ffe066)}to{filter:drop-shadow(0 0 12px #ffc400)}}
+.ev{background:#181a1c;border:1px solid var(--ln);border-left:4px solid var(--ye);border-radius:6px;padding:6px 10px;margin:6px 0;cursor:grab;font-size:14px}.ev.sel{outline:2px solid var(--ye)}.ev.lk{border-left-color:var(--gr);cursor:default}.ev b{display:block;font:700 12px Barlow;color:var(--mu)}
+.bin{background:#181a1c;border:2px dashed var(--ln);border-radius:8px;padding:6px 8px;min-height:110px}.bin:hover{border-color:var(--ye)}.bin h4{color:var(--ye);margin:0}
+select{font:inherit;background:#111;color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:6px;max-width:100%;margin:4px 6px 0 0}
+.big{font:700 54px "Barlow Condensed";color:var(--ye);line-height:1}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--ln);padding:5px 6px;text-align:left}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{display:block;background:#fff;color:#000}.top,#hud,.row{display:none}.pn{border-color:#999}h2,.big{color:#000}}
+.hall{background:linear-gradient(#2d3a46,#1c2229);border:2px solid var(--ln);border-radius:10px;padding:18px 8px 0;overflow:hidden;margin-top:8px}.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.dr{position:relative;height:210px;background:linear-gradient(#ffe48a,#f2b705 70%,#a77c00);border:6px solid #111;border-radius:6px 6px 0 0;padding:0;overflow:hidden;color:var(--tx)}.dr:disabled{opacity:1}
+.lf{position:absolute;inset:0;background:linear-gradient(#4a545c,#2b3238);transform-origin:left center;transition:transform .7s}.dr:hover:not(.op):not(:disabled) .lf{transform:perspective(500px) rotateY(-12deg)}.dr.op .lf{transform:perspective(500px) rotateY(-75deg)}
+.pl{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:var(--ye);color:#111;font:700 20px "Barlow Condensed";padding:0 10px;border-radius:4px}.ic{position:absolute;top:56px;left:0;right:0;font-size:40px}
+.nm{position:absolute;bottom:38px;left:6px;right:6px;font:700 17px "Barlow Condensed";text-transform:uppercase}.sx{position:absolute;bottom:8px;left:4px;right:4px;font-size:12px;color:var(--mu)}
+.lt{position:absolute;top:10px;right:8px;width:12px;height:12px;border-radius:50%;background:var(--rd);z-index:3}.lt.g{background:var(--gr)}.lt.y{background:var(--ye)}
+.fl2{height:46px;position:relative;background:repeating-linear-gradient(-45deg,#f2b70533 0 14px,#0000 14px 28px);border-top:6px solid #111;margin:0 -8px}#eng{position:absolute;top:-4px;left:10px;font-size:36px;transition:left .7s}
+</style></head><body>
+<div class="top"><div><span><span class="cn">Chapter &ndash; Case Study Game</span><h1>Alcoa Vancouver &ndash; The Safety Decision Challenge</h1></span><span style="margin-left:auto"><a class="b" href="index.html">&#8962; Home</a> <a class="b" href="case_studies.html">&#9776; Case Studies</a></span></div></div>
+<div id="hud"><span class="st" id="pg"></span><div id="pb"><i></i></div><span class="st" id="tm" hidden></span><span class="st" id="sc"></span></div>
+<main id="app"></main>
+<script>
+/* ===== VERIFIED CASE FACTS =====
+   Paste facts from your Alcoa Vancouver case study here, e.g. {d:"date",t:"finding"}.
+   They appear in Mission 3 and the report with a green "Verified case fact" tag.
+   Nothing about Alcoa Vancouver is assumed; every scenario below is FICTIONAL TRAINING MATERIAL. */
+const CASE_FACTS=[];
+const $=i=>document.getElementById(i),A=$("app"),ft='<span class="chip">Fictional training scenario</span>';
+const bl=()=>({done:0,pts:0,ok:0,bad:0,hint:0,log:[]}),S={m:[bl(),bl(),bl(),bl()],st:[0,0,0,0,0]};
+const NM=["Spot the danger","Make the right decision","Investigate the incident","Save the factory"];
+let T=null;const tot=()=>S.m.reduce((a,m)=>a+Math.min(250,m.pts),0);
+function tmr(s,cb){clearInterval(T);let n=s;const e=$("tm");e.hidden=0;const f=()=>{e.textContent="⏱ "+n+"s";e.classList.toggle("lo",n<=10);if(--n<0){clearInterval(T);e.hidden=1;cb()}};f();T=setInterval(f,1e3)}
+function stp(){clearInterval(T);$("tm").hidden=1}
+function upd(){const d=S.m.filter(m=>m.done).length+S.st.filter(x=>x).length;$("pg").textContent="Progress "+d+"/9";$("pb").firstChild.style.width=d/9*100+"%";$("sc").textContent="Score "+tot()+" / 1000"}
+function hn(mi,t){const m=S.m[mi];m.hint++;m.hq=1;$("fb").innerHTML='<div class="cd">💡 '+t+"</div>"}
+function go(i){S.m[i]=bl();[m1,m2,m3,m4][i]()}
+function res(i,x=""){const m=S.m[i];if(m.done)return;stp();if(i==0&&Object.keys(m.seen).length==O.length&&!m.hint)m.pts+=50;m.done=1;upd();
+A.innerHTML=`<h2>Mission ${i+1} complete</h2><div class="pn"><div class="big">${Math.min(250,m.pts)} / 250</div><p>${m.ok} correct, ${m.bad} incorrect. Hints used: ${m.hint}.${m.hint?"":" No-hint bonus earned."}</p>${x}<div class="row"><button class="y" onclick="menu()">Back to corridor</button><button onclick="go(${i})">↺ Replay mission</button></div></div>`}
+/* ---------- corridor of doors ---------- */
+const D=[["1","Spot the danger","🔍"],["2","Right decision","⚖️"],["3","Investigate","🧾"],["4","Save the factory","🏭"],["CR","Control room","🎛️"],["📋","Final report","📄"]];
+const all=()=>S.m.every(m=>m.done)&&S.st.every(x=>x);
+function menu(){stp();upd();
+A.innerHTML=`<h2>Safety corridor</h2><p class="sub">You are the Safety Manager Engineer. Click a door to walk in. Each mission is worth 250 points. The Control Room has five stations. The final report door unlocks when everything is done. Hints cost bonus points.</p>
+<div class="hall"><div class="doors">${D.map((d,i)=>{const dn=i<4?S.m[i].done:i==4?S.st.every(x=>x):all(),tx=i<4?(dn?"✅ "+Math.min(250,S.m[i].pts)+"/250 · replay":"Open"):i==4?S.st.filter(x=>x).length+"/5 online":dn?"Open":"🔒 Locked";
+return `<button class="dr" id="d${i}" onclick="door(${i})" aria-label="${d[1]}"><span class="lt ${dn?"g":i==5?"":"y"}"></span><span class="lf"><span class="pl">${d[0]}</span><span class="ic">${d[2]}</span><span class="nm">${d[1]}</span><span class="sx">${tx}</span></span></button>`}).join("")}</div>
+<div class="fl2"><span id="eng">👷</span></div></div>
+<div id="fb2" class="sub" style="margin-top:8px"></div>
+<p class="sub"><span class="chip g">Verified case fact</span>shows only facts you load into <code>CASE_FACTS</code>. <span class="chip">Fictional training scenario</span>marks invented practice cases, not Alcoa Vancouver events.</p>`}
+function door(i){const d=$("d"+i);if(i==5&&!all()){d.classList.add("bad");setTimeout(()=>d.classList.remove("bad"),400);return $("fb2").textContent="Locked: finish all four missions and bring all five Control Room stations online."}
+document.querySelectorAll(".dr").forEach(x=>x.disabled=1);const h=d.closest(".hall").getBoundingClientRect(),r=d.getBoundingClientRect();$("eng").style.left=(r.left-h.left+r.width/2-18)+"px";
+setTimeout(()=>d.classList.add("op"),700);setTimeout(()=>i<4?go(i):i==4?cr():rep(),1500)}
+/* ---------- mission 1 ---------- */
+const O=[["🧯",14,68,"Fire extinguisher",0,0,"Gauge in the green, pin and seal intact, inspection tag current, mounted at its marked location.","Gauge, pin, seal and tag all check out. No defect is visible.","Check the gauge, the pin and the tag."],
+["⚡",38,74,"Cable on walkway",0,1,"A power cable with cracked insulation lies across the main walkway.","Cracked insulation is a shock hazard, and the cable is also a trip hazard.","Two different hazards in one object."],
+["🛢️",63,70,"?",1,1,"An unlabelled drum stands beside a floor drain with a wet ring around its base. (Hidden hazard)","Unknown contents plus a possible leak next to a drain: contain, identify and report.","What information is missing from the drum?"],
+["⚙️",85,60,"Conveyor drive",0,2,"The guard is fitted, but an operator reports a new grinding noise from the drive.","Guarding is fine, but the noise may indicate bearing wear. You cannot call it safe or unsafe without inspecting it.","You do not have enough evidence yet."],
+["🚪",24,38,"?",1,1,"The marked emergency exit has pallets stacked in front of it. (Hidden hazard)","Emergency exit routes must stay clear at all times.","Think about where people would run in an emergency."],
+["🔒",52,40,"Lockout on panel",0,0,"An electrical panel carries a personal lock and a tag with the owner name and date.","A personal lock with a named tag is correct isolation practice.","Look at who owns the lock."]];
+function m1(){const m=S.m[0];m.seen={};
+A.innerHTML=`<h2>Mission 1 – Spot the danger</h2><p class="sub">${ft} Click each object. Two hazards are hidden (dimmed). Green = safe, red = unsafe, yellow = needs inspection.</p>
+<div class="scene"><i class="w" style="left:8%"></i><i class="w" style="left:44%"></i><i class="w" style="left:78%"></i><i class="p"></i><i class="fl"></i>${O.map((o,i)=>`<button class="obj${o[4]?" hid":""}" id="o${i}" style="left:${o[1]}%;top:${o[2]}%" onclick="q1(${i})" aria-label="Inspect object ${i+1}">${o[0]}<small>${o[3]}</small></button>`).join("")}</div><div id="qp"></div>`;
+tmr(150,()=>res(0,'<div class="cd u">Time is up. Unanswered objects score nothing.</div>'))}
+function q1(i){const o=O[i];if(S.m[0].seen[i]!=null)return;$("qp").innerHTML=`<div class="pn"><h3>${o[0]} What do you see?</h3><p>${o[6]}</p><div class="row">${["Safe","Unsafe","Needs further inspection"].map((t,k)=>`<button onclick="a1(${i},${k})">${t}</button>`).join("")}<button onclick="hn(0,O[${i}][8])">💡 Hint</button></div><div id="fb"></div></div>`}
+function a1(i,k){const m=S.m[0],o=O[i];if(m.seen[i]!=null)return;m.seen[i]=k;const ok=k==o[5];if(ok){m.ok++;m.pts+=30+(o[4]?10:0);if(o[5])m.log.push(o[4]?o[6].split(" (")[0]:o[3]+" – "+o[7].split(".")[0])}else m.bad++;
+const b=$("o"+i);b.disabled=1;b.classList.add(["s","u","i"][o[5]]);b.querySelector("small").textContent=o[4]?["Safe","Hidden hazard","Inspect"][o[5]]:o[3];
+$("qp").querySelector(".row").remove();$("fb").innerHTML=`<div class="cd ${ok?"f":"u"}"><b>${ok?"Correct":"Not quite"}.</b> ${o[7]}</div>`;upd();
+if(Object.keys(m.seen).length==O.length)setTimeout(()=>res(0),2200)}
+/* ---------- mission 2 ---------- */
+const Q=[["A pump is leaking fluid onto the floor while running. The line is behind schedule and the supervisor asks you to keep it going.",["Keep it running and mop up each hour","Isolate the pump safely, barricade the area and call maintenance","Ask the operator to monitor the leak","Run it until the end of the shift, then report"],1,"Isolation stops the source. A leak under a running pump is a slip, fire and equipment-failure risk, and production pressure does not change that.","Control the source first."],
+["A contractor needs to clear a jam on a machine and says lockout is not needed because it only takes five minutes.",["Allow it if someone watches the start button","Allow it with the guard raised","Require lockout and tagout before any hands go in","Let the contractor decide"],2,"Energy isolation applies to every task, however short. Most machine injuries happen during quick jobs.","Short jobs are not exempt."],
+["A gas alarm sounds in a confined space and a colleague inside is not responding.",["Rush in to pull them out","Raise the alarm, keep others out and call the trained rescue team","Shout and wait","Switch off the alarm and re-check"],1,"Untrained rescuers are a common cause of multiple fatalities. Raise the alarm and let trained rescuers act.","Two victims are worse than one."],
+["A forklift narrowly misses a pedestrian. Nobody is hurt and no damage is done.",["Nothing to report","Report it as a near miss, investigate and review traffic separation","Warn the driver verbally only","Wait for an actual injury"],1,"Near misses show the same weaknesses as injuries without the harm. Reporting and investigating them is the cheapest prevention available.","Same causes, luckier outcome."],
+["A new chemical arrives with no safety data sheet.",["Use it carefully and ask later","Quarantine it, get the data sheet and brief workers before use","Copy the sheet of a similar chemical","Store it with the others"],1,"Hazard information must exist before first use so storage, handling, PPE and emergency actions can be set.","What do you need to know before handling it?"]];
+function m2(){S.m[1].i=0;q2()}
+function q2(){const m=S.m[1],i=m.i;if(i>=Q.length)return res(1);const q=Q[i];m.hq=0;
+A.innerHTML=`<h2>Mission 2 – Make the right decision</h2><p class="sub">${ft} Situation ${i+1} of ${Q.length}. 40 seconds.</p><div class="pn"><p>${q[0]}</p><div class="g">${q[1].map((t,k)=>`<button id="c${k}" onclick="a2(${k})">${"ABCD"[k]}. ${t}</button>`).join("")}</div><div class="row"><button id="hb" onclick="hn(1,Q[${i}][4])">💡 Hint</button></div><div id="fb"></div></div>`;tmr(40,()=>a2(-1))}
+function a2(k){stp();const m=S.m[1],q=Q[m.i],ok=k==q[2];if(ok){m.ok++;m.pts+=40+(m.hq?0:10)}else m.bad++;
+document.querySelectorAll(".g button").forEach(b=>b.disabled=1);$("c"+q[2]).classList.add("ok");if(k>=0&&!ok)$("c"+k).classList.add("bad");$("hb").remove();
+$("fb").innerHTML=`<div class="cd ${ok?"f":"u"}"><b>${k<0?"Time is up.":ok?"Correct.":"Not the best action."}</b> ${q[3]}</div><div class="row"><button class="y" onclick="S.m[1].i++;q2()">${m.i+1<Q.length?"Next situation":"Finish mission"}</button></div>`;upd()}
+/* ---------- mission 3 ---------- */
+const C=["Immediate causes","Contributing factors","Root causes","Corrective actions"];
+const E=[["Witness statement","The guard was off and the belt was still running when the operator reached in to clear a jam.",0],
+["Maintenance record","Guard bolts reported stripped three weeks earlier. The work order was still open.",1],
+["Equipment information","The guard interlock switch had been bypassed with a jumper wire.",0],
+["Audit record","No safeguard audit in 12 months, and no process for management to track open defects to closure.",2],
+["Witness statement","Supervisors tolerated bypassing safeguards to protect the output target.",2],
+["Task card","The task card for jam clearing did not include a lockout step.",1],
+["Action proposal","Fit a replacement fixed guard and test the interlock before restart.",3],
+["Action proposal","Run scheduled safeguard audits and report open defects to management until closed.",3]];
+function m3(){const m=S.m[2];m.pl=E.map(()=>-1);m.fc=E.map(()=>0);m.lk=E.map(()=>0);m.att=0;m.sel=-1;r3()}
+const ev=(i,m)=>`<div class="ev${m.sel==i?" sel":""}${m.lk[i]?" lk":""}" draggable="${!m.lk[i]}" ondragstart="event.dataTransfer.setData('t',${i})" onclick="event.stopPropagation();${m.lk[i]?"":`S.m[2].sel=${i};r3()`}"><b>${E[i][0]}</b>${E[i][1]}</div>`;
+function r3(msg=""){const m=S.m[2];A.innerHTML=`<h2>Mission 3 – Investigate the incident</h2><div class="pn"><p>${ft}<b>Training case:</b> an operator was injured at an unguarded conveyor pinch point while clearing a jam. This invented scenario practises the method; it is not an Alcoa Vancouver event.</p>
+${CASE_FACTS.length?`<p><span class="chip g">Verified case fact</span> Reference facts from your case study:</p>${CASE_FACTS.map(f=>`<div class="cd f"><b>${f.d||""}</b> ${f.t}</div>`).join("")}`:`<p class="sub">No verified Alcoa Vancouver facts are loaded yet. Add them to <code>CASE_FACTS</code> in this file and they will appear here.</p>`}
+<p class="sub">Drag each evidence card into a category, or click a card and then click a category.</p></div>
+<div class="pn"><h3>Evidence</h3>${E.map((e,i)=>m.pl[i]<0?ev(i,m):"").join("")||'<p class="sub">All cards placed.</p>'}</div>
+<div class="g2">${C.map((c,k)=>`<div class="bin" ondragover="event.preventDefault()" ondrop="pl3(+event.dataTransfer.getData('t'),${k})" onclick="pl3(S.m[2].sel,${k})"><h4>${c}</h4>${E.map((e,i)=>m.pl[i]==k?ev(i,m):"").join("")}</div>`).join("")}</div>
+<div class="row"><button class="y" onclick="ck3()">Check my analysis</button><button onclick="hn(2,'Immediate causes directly produced the event. Root causes are the management-system gaps behind the conditions.')">💡 Hint</button></div><div id="fb">${msg}</div>`}
+function pl3(i,k){const m=S.m[2];if(i<0||m.lk[i])return;m.pl[i]=k;m.sel=-1;r3()}
+function ck3(){const m=S.m[2];if(m.pl.includes(-1))return r3('<div class="cd u">Place every card before checking.</div>');let w=0;
+E.forEach((e,i)=>{const ok=m.pl[i]==e[2];if(!m.att)m.fc[i]=ok?1:0;if(ok)m.lk[i]=1;else{m.pl[i]=-1;w++}});m.att++;
+if(w)return r3(`<div class="cd u"><b>${w} card${w>1?"s":""} in the wrong category</b> and returned to the evidence pile. Correct cards are locked. Rethink and try again.</div>`);
+const f=m.fc.reduce((a,b)=>a+b,0),r=E.filter((e,i)=>e[2]==2&&m.fc[i]).length;m.ok=f;m.bad=E.length-f;m.pts=f*20+r*15+(m.att==1?40:0)+(m.hint?0:20);
+m.log=E.filter(e=>e[2]==2).map(e=>e[1]);
+res(2,`<div class="cd f"><b>Root causes</b> are management-system failures: missing defect close-out and tolerated safeguard bypass. Removing the guard and bypassing the interlock were only the final steps. Fixing the guard alone would not stop the next one.</div>`)}
+/* ---------- mission 4 ---------- */
+const P=[["Blocked emergency exit",3],["Untrained temporary worker on a press",null],["Unguarded rotating machine",1],["Pressure relief valve overdue for testing",2],["Unlabelled leaking drum",4],["Faded pedestrian floor markings",5]].filter(p=>p[1]);
+const PM=["Install fixed guard with interlock and a lockout procedure","Test or replace the relief valve and add it to the maintenance schedule","Clear, mark and inspect exit routes with a daily check","Contain, label and supply data sheet, then train on storage","Repaint markings and add them to the routine inspection round"];
+const PA=[2,0,1,3,4];
+function m4(){const sel=a=>a.map((t,k)=>`<option value="${k}">${t}</option>`).join("");
+A.innerHTML=`<h2>Mission 4 – Save the factory</h2><div class="pn"><p>${ft} Rank the five problems by risk (1 = fix first, using severity and likelihood), then match each to the best corrective measure.</p>
+${P.map((p,i)=>`<div class="cd"><b>${p[0]}</b><br><select id="r${i}"><option value="">Priority…</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select><select id="s${i}"><option value="">Corrective measure…</option>${sel(PM)}</select></div>`).join("")}
+<div class="row"><button class="y" onclick="ck4()">Submit plan</button><button onclick="hn(3,'Rank by how badly someone could be hurt and how likely it is. Life-safety hazards first.')">💡 Hint</button></div><div id="fb"></div></div>`}
+function ck4(){const m=S.m[3],r=P.map((p,i)=>+$("r"+i).value),s=P.map((p,i)=>$("s"+i).value);
+if(r.includes(0)||s.includes(""))return $("fb").innerHTML='<div class="cd u">Choose a priority and a measure for every problem.</div>';
+if(new Set(r).size<5)return $("fb").innerHTML='<div class="cd u">Each priority number must be used once.</div>';
+let h="",pc=0,mc=0;P.forEach((p,i)=>{const d=Math.abs(r[i]-p[1]),mo=+s[i]==PA[i];if(d==0){m.pts+=20;pc++}else if(d==1)m.pts+=10;if(mo){m.pts+=25;mc++}
+h+=`<div class="cd ${mo&&d<2?"f":"u"}"><b>${p[0]}</b> – priority ${r[i]} (suggested ${p[1]}); measure ${mo?"correct":"better: "+PM[PA[i]]}</div>`});
+m.ok=pc+mc;m.bad=10-m.ok;m.pm=mc;if(!m.hint)m.pts+=25;res(3,h)}
+/* ---------- control room ---------- */
+const ST=[["Hazard prevention","🛡️","Which control sits highest in the hierarchy of controls (most effective)?",["Eliminate the hazard","Issue hearing protection","Post a warning sign","Rotate workers"],[0],0,"Eliminating the hazard beats engineering controls, administrative controls and PPE."],
+["Risk assessment","📊","Select the two factors combined to rate a risk.",["Likelihood","Severity","Age of the equipment","Length of shift"],[0,1],1,"Risk combines how likely harm is and how severe it would be."],
+["Equipment maintenance","🔧","An inspection on a lifting device is two weeks overdue. Best action?",["Tag it out of service until inspected","Keep using it, inspect Friday","Ask operators if it feels fine","Extend the deadline"],[0],0,"Safety-critical equipment past inspection is out of service until it passes."],
+["Worker training","🎓","Select two things a new worker needs before operating a machine.",["Task instruction with a competence check","Emergency procedures and stop-control locations","A video next month","Learning unsupervised"],[0,1],1,"Competence is confirmed before work starts, not after."],
+["Incident investigation","🔍","What is the main aim of an incident investigation?",["Find root causes to prevent recurrence","Decide who to blame","Satisfy insurers only","Close the report quickly"],[0],0,"The goal is system learning, not blame."]];
+function cr(){stp();A.innerHTML=`<h2>Safety control room</h2><p class="sub">Complete all five stations. Retry until correct.</p><div class="g2">${ST.map((s,i)=>`<button class="pn" onclick="stn(${i})" style="text-align:left"><span style="font-size:34px">${s[1]}</span><h3>${s[0]}</h3>${S.st[i]?"🟢 Online":"🔴 Offline"}</button>`).join("")}</div><div class="row"><button onclick="menu()">Back to corridor</button></div>`}
+let sl=[];function stn(i){const s=ST[i];sl=[];A.innerHTML=`<h2>${s[1]} ${s[0]}</h2><div class="pn"><p>${s[2]}</p><div class="g">${s[3].map((t,k)=>`<button id="s${k}" onclick="tg(${k},${s[5]})">${t}</button>`).join("")}</div><div class="row"><button class="y" onclick="ck5(${i})">Check</button><button onclick="cr()">Back</button></div><div id="fb"></div></div>`}
+function tg(k,mu){if(!mu)sl=[];sl=sl.includes(k)?sl.filter(x=>x!=k):[...sl,k];document.querySelectorAll(".g button").forEach((b,j)=>b.classList.toggle("ok",sl.includes(j)))}
+function ck5(i){const s=ST[i],ok=sl.length==s[4].length&&s[4].every(x=>sl.includes(x));if(ok){S.st[i]=1;upd()}
+$("fb").innerHTML=`<div class="cd ${ok?"f":"u"}"><b>${ok?"Station online.":"Not yet."}</b> ${ok?s[6]:"Review the question and try again."}</div>`}
+/* ---------- final report ---------- */
+function rep(){stp();const T0=tot(),dn=S.m.every(m=>m.done)&&S.st.every(x=>x),ok=S.m.reduce((a,m)=>a+m.ok,0),bd=S.m.reduce((a,m)=>a+m.bad,0),hs=S.m.reduce((a,m)=>a+m.hint,0);
+const rt=T0>=900?"Chief Safety Engineer":T0>=700?"Senior Safety Engineer":T0>=500?"Safety Officer":"Trainee – further development needed";
+const m3c=S.m[2].done?E.filter((e,i)=>e[2]==3&&S.m[2].fc[i]).length:0,cq=S.m[3].done||S.m[2].done?Math.round((m3c+(S.m[3].pm||0))/7*100):0;
+const rc=[];S.m.forEach((m,i)=>{if(!m.done)rc.push("Complete Mission "+(i+1)+" ("+NM[i]+").");else if(m.pts<175)rc.push(["Slow down at each object and ask what evidence supports safe, unsafe or inspect.","Put controlling the source and protecting people ahead of schedule pressure.","Separate what happened (immediate) from why the system allowed it (root).","Rank risk by severity and likelihood, then match the control to the hazard."][i])});
+if(hs>2)rc.push("Rely less on hints: practise reasoning from the evidence first.");if(!S.st.every(x=>x))rc.push("Bring all five Control Room stations online.");if(!rc.length)rc.push("Strong result. Apply the same method to a real site audit.");
+A.innerHTML=`<h2>Safety management report</h2><div class="pn"><p class="sub">Safety Decision Challenge – training scenarios are fictional. ${CASE_FACTS.length?"Verified case facts supplied: "+CASE_FACTS.length+".":"No verified Alcoa Vancouver facts have been loaded."}</p>${dn?"":'<div class="cd u">Provisional: not all missions and stations are complete.</div>'}
+<div class="big">${T0} / 1000</div><h3>Performance rating: ${rt}</h3><p>Correct answers: ${ok} · Incorrect: ${bd} · Hints used: ${hs}</p>
+<table>${S.m.map((m,i)=>`<tr><td>Mission ${i+1} – ${NM[i]}</td><td>${m.done?"Complete":"Not complete"}</td><td>${Math.min(250,m.pts)} / 250</td></tr>`).join("")}<tr><td>Control Room</td><td colspan="2">${S.st.filter(x=>x).length} / 5 stations online</td></tr></table>
+<h3>Hazards identified</h3>${S.m[0].log.length?S.m[0].log.map(h=>`<div class="cd u">${h}</div>`).join(""):'<p class="sub">None recorded.</p>'}
+<h3>Root causes identified</h3>${S.m[2].log.length?S.m[2].log.map(h=>`<div class="cd">${h}</div>`).join(""):'<p class="sub">None recorded.</p>'}
+<h3>Quality of corrective actions</h3><p>${cq}% – ${cq>=80?"Strong":cq>=50?"Adequate":"Needs work"}</p>
+<h3>Recommendations</h3>${rc.map(r=>`<div class="cd f">${r}</div>`).join("")}
+<div class="row"><button class="y" onclick="menu()">Back to corridor</button><button onclick="print()">🖨 Print report</button></div></div>`}
+menu();
+</script></body></html>
