@@ -257,7 +257,7 @@ function html(t){var h="",ul=false;t.split("\n").forEach(function(l){l=l.trim();
 function show(p){cur=p;clearInterval(tmr);var b=$("bb");b.innerHTML='<div class="pg">'+html(pages[p])+"</div>";b.scrollTop=0;
  $("pgn").textContent=(p+1)+" / "+pages.length;
  $("dots").innerHTML=pages.map(function(_,i){return'<b class="'+(i===p?"a":"")+'" data-i="'+i+'"></b>'}).join("");
- if(!RM){var pg=b.firstChild,nodes=[],w=document.createTreeWalker(pg,4),n;while(n=w.nextNode())nodes.push([n,n.nodeValue]);nodes.forEach(function(x){x[0].nodeValue=""});
+ if(false){var pg=b.firstChild,nodes=[],w=document.createTreeWalker(pg,4),n;while(n=w.nextNode())nodes.push([n,n.nodeValue]);nodes.forEach(function(x){x[0].nodeValue=""});
   var ni=0,ci=0;pg.classList.add("cur");tmr=setInterval(function(){if(ni>=nodes.length){clearInterval(tmr);pg.classList.remove("cur");return}
    var x=nodes[ni];ci+=3;x[0].nodeValue=x[1].slice(0,ci);if(ci>=x[1].length){ni++;ci=0}},16);}}
 window.showOnBoard=function(t){raw=t;pages=split(t);show(0)};
@@ -315,35 +315,84 @@ window.setBoard=function(d){Object.keys(d).forEach(function(k){var e=document.qu
  if(d["me-progress"]!==undefined)$("pb").style.width=Math.min(100,+d["me-progress"])+"%"};
 </script>
 <script>
-/* ===== Gemini: settings and chat. The key is sent to our server once and never stored in the browser ===== */
+/* ===== Gemini: runs directly in the browser (no server needed). A default key is built in. ===== */
 (function(){
-function api(method,url,body){return fetch(url,{method:method,credentials:"same-origin",headers:{"X-Prof":"1","Content-Type":"application/json"},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){j.httpOk=r.ok;return j})})}
+var DEFAULT_KEY="AQ.Ab8RN6JjJ4KsBYyQgDktyrMRzKv_kP39MWZSpajq_OunOdhrCQ";
+var MODELS=["gemini-2.5-flash","gemini-flash-latest","gemini-2.0-flash"];
+var URL_BASE="https://generativelanguage.googleapis.com/v1beta/models/";
+var STORE="prof-gemini-key";
+var SYS="You are The Prof, a professor teaching the university course Safety and Risk Management to medical students. "+
+"Answer clearly, accurately and in a teaching tone. If the student writes in Arabic, answer in Arabic; otherwise answer in English. "+
+"Solve numerical problems step by step and show every formula. "+
+"FORMAT RULES (the answer is shown on a classroom board that only understands plain text): "+
+"use short paragraphs separated by a blank line; start a section title with # ; write list items on their own lines starting with - ; "+
+"put an important formula alone on its own line wrapped in backticks, for example `P = 1 − e^(−λt)`; "+
+"never use bold, italics, asterisks, tables or code blocks. Keep answers focused and not longer than needed. "+
+"If you are not sure about something, say so instead of guessing.";
+
+function getKey(){try{var k=localStorage.getItem(STORE);if(k)return k}catch(e){}return DEFAULT_KEY}
+function hasCustom(){try{return!!localStorage.getItem(STORE)}catch(e){return false}}
+function hint(k){return k.length>10?k.slice(0,4)+"…"+k.slice(-4):"••••"}
+
 function status(s,m,d){$("ai-st").dataset.s=s;$("ai-msg").textContent=m;$("ai-det").textContent=d||""}
-function paint(c){if(c.configured===undefined)return;$("ai-model").textContent="("+(c.model||$("ai-model").dataset.m)+")";if(c.model)$("ai-model").dataset.m=c.model;
- $("ai-saved").textContent=c.configured?"Saved key: "+c.hint:"";$("ai-save").textContent=c.configured?"Update API Key":"Save API Key";$("ai-del").disabled=!c.configured;
- $("ai-key").placeholder=c.configured?"Paste a new key to replace the saved one":"Paste your Gemini API key"}
 function mask(){$("ai-key").type="password";$("ai-eye").textContent="Show";$("ai-eye").setAttribute("aria-pressed","false")}
-function busy(on){["ai-save","ai-test"].forEach(function(i){$(i).disabled=on});if(on)$("ai-del").disabled=true}
-function run(p,wait){busy(true);status("wait",wait);var had=$("ai-saved").textContent!=="";
- return p.then(function(r){busy(false);$("ai-del").disabled=!had;paint(r);status(r.state||"failed",r.message||"Connection failed.",r.detail);return r},function(){busy(false);$("ai-del").disabled=!had;status("failed","Connection failed.","The Prof server could not be reached.")})}
-function load(){api("GET","/api/ai/config").then(function(c){if(!c.httpOk)throw 0;paint(c);
- if(!c.configured)status("none","API key not configured.");else if(c.verified)status("ok","Connected successfully.","Result of the last test.");else status("saved","API key saved, not yet verified.","Press Test Connection.")}).catch(function(){status("failed","Connection failed.","The Prof server could not be reached.")})}
-document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){var on=b.dataset.v==="settings";$("v-ai").hidden=!on;$("ai-key").value="";mask();if(on)load()})});
+function paint(){var c=hasCustom(),k=getKey();
+ $("ai-model").textContent="("+MODELS[0]+")";
+ $("ai-saved").textContent=(c?"Saved key (this browser): ":"Built-in default key: ")+hint(k);
+ $("ai-save").textContent=c?"Update API Key":"Save API Key";
+ $("ai-del").disabled=!c;
+ $("ai-del").textContent=c?"Remove saved key (use default)":"Remove API Key";
+ $("ai-key").placeholder="Optional: paste a different Gemini API key"}
+
+function explain(e){
+ if(e&&e.name==="TypeError")return{m:"Connection failed.",d:"Could not reach Google. Check your internet connection and try again."};
+ var s=e&&e.status,t=((e&&e.message)||"").toLowerCase();
+ if(s===400&&/api key|api_key/.test(t))return{m:"Invalid API key.",d:"Google rejected this key. Check it in Settings → AI Model Configuration."};
+ if(s===401||s===403)return{m:"API key was refused.",d:"The key is not allowed to use the Gemini API (or is restricted). Check it in Settings → AI Model Configuration."};
+ if(s===429)return{m:"Quota reached.",d:"Too many requests or the free quota is used up. Please wait a little and try again."};
+ return{m:"Request failed"+(s?" ("+s+").":"."),d:(e&&e.message)||"Please try again."}}
+
+/* One call to Gemini: fast (thinking off), retries other model names / key styles automatically. */
+function gen(contents,key){
+ var i=0,noThink=false,useQuery=false;
+ function body(m){var g={temperature:.4,maxOutputTokens:1500};
+  if(!noThink&&/2\.5/.test(m))g.thinkingConfig={thinkingBudget:0};
+  return JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:contents,generationConfig:g})}
+ function go(){var m=MODELS[i];
+  var url=URL_BASE+m+":generateContent"+(useQuery?"?key="+encodeURIComponent(key):"");
+  var h={"Content-Type":"application/json"};if(!useQuery)h["x-goog-api-key"]=key;
+  return fetch(url,{method:"POST",headers:h,body:body(m)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){
+   if(!r.ok){var msg=(j.error&&j.error.message)||"";
+    if(r.status===404&&i<MODELS.length-1){i++;return go()}
+    if(r.status===400&&/think/i.test(msg)&&!noThink){noThink=true;return go()}
+    if((r.status===400||r.status===401||r.status===403)&&!useQuery){useQuery=true;return go()}
+    if(r.status===503&&i<MODELS.length-1){i++;return go()}
+    var er=new Error(msg);er.status=r.status;throw er}
+   var c=j.candidates&&j.candidates[0],txt=c&&c.content&&c.content.parts?c.content.parts.map(function(p){return p.text||""}).join("").trim():"";
+   if(!txt){var er2=new Error(j.promptFeedback&&j.promptFeedback.blockReason?"The question was blocked by Google's safety filter.":"Gemini returned an empty answer.");er2.status=0;throw er2}
+   return txt})})}
+ return go()}
+
+function run(p,wait){$("ai-save").disabled=$("ai-test").disabled=true;status("wait",wait);
+ return p.then(function(r){$("ai-save").disabled=$("ai-test").disabled=false;return r},function(e){$("ai-save").disabled=$("ai-test").disabled=false;var x=explain(e);status("failed",x.m,x.d)})}
+
+document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){var on=b.dataset.v==="settings";$("v-ai").hidden=!on;$("ai-key").value="";mask();if(on){paint();status("saved","API key is ready.","Press Test Connection to check it.")}})});
 $("ai-eye").onclick=function(){var s=$("ai-key").type==="password";$("ai-key").type=s?"text":"password";this.textContent=s?"Hide":"Show";this.setAttribute("aria-pressed",s)};
 $("ai-save").onclick=function(){var k=$("ai-key").value.trim();if(!k){status("none","Enter an API key first.");return}
- run(api("PUT","/api/ai/key",{apiKey:k}),"Saving…").then(function(r){if(r&&r.httpOk){$("ai-key").value="";mask()}})};
-$("ai-test").onclick=function(){run(api("POST","/api/ai/test",{apiKey:$("ai-key").value.trim()}),"Testing…")};
-$("ai-del").onclick=function(){if(!confirm("Remove your saved Gemini API key?"))return;run(api("DELETE","/api/ai/key"),"Removing…").then(function(r){if(r&&r.httpOk){$("ai-key").value="";mask()}})};
+ try{localStorage.setItem(STORE,k)}catch(e){status("failed","Could not save the key.","This browser blocks local storage. The built-in key will be used instead.");return}
+ $("ai-key").value="";mask();paint();status("saved","API key saved in this browser.","Press Test Connection to check it.")};
+$("ai-test").onclick=function(){var k=$("ai-key").value.trim()||getKey();
+ run(gen([{role:"user",parts:[{text:"Reply with the single word: OK"}]}],k),"Testing…").then(function(r){if(r!==undefined)status("ok","Connected successfully.","Gemini replied normally.")})};
+$("ai-del").onclick=function(){if(!confirm("Remove the saved key and go back to the built-in default key?"))return;
+ try{localStorage.removeItem(STORE)}catch(e){}$("ai-key").value="";mask();paint();status("saved","Using the built-in default key.","Press Test Connection to check it.")};
 
 var hist=[],session=0;
 $("nc").addEventListener("click",function(){hist=[];session++});
 window.profAI=function(q){var s=session;
- return api("POST","/api/chat",{question:q,history:hist.slice(-12)}).then(function(r){
-  if(!r.httpOk){if(r.state==="none")return"API key not configured\n\nPlease add your Google Gemini API key in Settings → AI Model Configuration before asking The Prof.";
-   return(r.message||"Connection failed.").replace(/\.$/,"")+"\n\n"+(r.detail||"Please check Settings → AI Model Configuration and try again.")}
-  if(s===session)hist.push({role:"user",text:q},{role:"model",text:r.answer});
-  return r.answer+(r.sources.length?"\n\n# Course sources searched\n"+r.sources.map(function(x){return"- "+x}).join("\n"):"")},
- function(){return"Connection failed\n\nThe Prof server could not be reached. Please try again."})};
+ var contents=hist.slice(-12).map(function(h){return{role:h.role,parts:[{text:h.text}]}}).concat([{role:"user",parts:[{text:q}]}]);
+ return gen(contents,getKey()).then(function(a){if(s===session)hist.push({role:"user",text:q},{role:"model",text:a});return a},
+  function(e){var x=explain(e);return x.m.replace(/\.$/,"")+"\n\n"+x.d})};
+paint();
 })();
 </script>
 <script src="fx.js"></script>
