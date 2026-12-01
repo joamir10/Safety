@@ -337,7 +337,7 @@ function hint(k){return k.length>10?k.slice(0,4)+"…"+k.slice(-4):"••••
 function status(s,m,d){$("ai-st").dataset.s=s;$("ai-msg").textContent=m;$("ai-det").textContent=d||""}
 function mask(){$("ai-key").type="password";$("ai-eye").textContent="Show";$("ai-eye").setAttribute("aria-pressed","false")}
 function paint(){var c=hasCustom(),k=getKey();
- $("ai-model").textContent="("+MODELS[0]+")";
+ $("ai-model").textContent="(auto)";
  $("ai-saved").textContent=(c?"Saved key (this browser): ":"Built-in default key: ")+hint(k);
  $("ai-save").textContent=c?"Update API Key":"Save API Key";
  $("ai-del").disabled=!c;
@@ -345,32 +345,40 @@ function paint(){var c=hasCustom(),k=getKey();
  $("ai-key").placeholder="Optional: paste a different Gemini API key"}
 
 function explain(e){
- if(e&&e.name==="TypeError")return{m:"Connection failed.",d:"Could not reach Google. Check your internet connection and try again."};
+ if(e&&e.name==="TypeError"||(e&&e.status===-1))return{m:"Connection failed.",d:"Could not reach Google. Check your internet connection and try again. ("+((e&&e.message)||"")+")"};
  var s=e&&e.status,t=((e&&e.message)||"").toLowerCase();
- if(s===400&&/api key|api_key/.test(t))return{m:"Invalid API key.",d:"Google rejected this key. Check it in Settings → AI Model Configuration."};
- if(s===401||s===403)return{m:"API key was refused.",d:"The key is not allowed to use the Gemini API (or is restricted). Check it in Settings → AI Model Configuration."};
+ 
+ if(s===401||s===403||(s===400&&/api key|api_key/.test(t)))return{m:"API key was refused.",d:"Google said: "+((e&&e.message)||"")};
  if(s===429)return{m:"Quota reached.",d:"Too many requests or the free quota is used up. Please wait a little and try again."};
  return{m:"Request failed"+(s?" ("+s+").":"."),d:(e&&e.message)||"Please try again."}}
 
-/* One call to Gemini: fast (thinking off), retries other model names / key styles automatically. */
+/* One call to the Gemini API. The key goes in the x-goog-api-key header (required for new "AQ." keys).
+   If a model name is not available for this project, the next one is tried automatically. */
+var GM=["gemini-flash-latest","gemini-3.8-flash","gemini-3.7-flash","gemini-3.6-flash","gemini-2.5-flash","gemini-2.0-flash"];
 function gen(contents,key){
- var i=0,noThink=false,useQuery=false;
+ var i=0,noThink=false,errs=[],st=null,tried=0;
  function body(m){var g={temperature:.4,maxOutputTokens:1500};
   if(!noThink&&/2\.5/.test(m))g.thinkingConfig={thinkingBudget:0};
   return JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:contents,generationConfig:g})}
- function go(){var m=MODELS[i];
-  var url=URL_BASE+m+":generateContent"+(useQuery?"?key="+encodeURIComponent(key):"");
-  var h={"Content-Type":"application/json"};if(!useQuery)h["x-goog-api-key"]=key;
-  return fetch(url,{method:"POST",headers:h,body:body(m)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){
+ function fail(){var er=new Error(errs.slice(0,2).join(" | "));er.status=st;throw er}
+ function vertex(){ /* last resort: Vertex AI express-mode keys */
+  return fetch("https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(key),
+   {method:"POST",headers:{"Content-Type":"application/json"},body:body("gemini-2.5-flash")})
+  .then(function(r){return r.json().then(function(j){return r.ok?j:null})}).then(function(j){
+   var c=j&&j.candidates&&j.candidates[0],t=c&&c.content&&c.content.parts?c.content.parts.map(function(p){return p.text||""}).join("").trim():"";
+   if(t)return t;fail()},function(){fail()})}
+ function go(){var m=GM[i];
+  return fetch(URL_BASE+m+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:body(m)})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){
    if(!r.ok){var msg=(j.error&&j.error.message)||"";
-    if(r.status===404&&i<MODELS.length-1){i++;return go()}
     if(r.status===400&&/think/i.test(msg)&&!noThink){noThink=true;return go()}
-    if((r.status===400||r.status===401||r.status===403)&&!useQuery){useQuery=true;return go()}
-    if(r.status===503&&i<MODELS.length-1){i++;return go()}
-    var er=new Error(msg);er.status=r.status;throw er}
+    if(st===null)st=r.status;errs.push(m+" → "+r.status+(msg?": "+msg:""));
+    if(r.status===429)fail();
+    if(i<GM.length-1){i++;return go()}
+    return vertex()}
    var c=j.candidates&&j.candidates[0],txt=c&&c.content&&c.content.parts?c.content.parts.map(function(p){return p.text||""}).join("").trim():"";
    if(!txt){var er2=new Error(j.promptFeedback&&j.promptFeedback.blockReason?"The question was blocked by Google's safety filter.":"Gemini returned an empty answer.");er2.status=0;throw er2}
-   return txt})})}
+   return txt})},function(e){if(e&&e.name==="TypeError"){var er=new Error("network/CORS error");er.status=-1;throw er}throw e})}
  return go()}
 
 function run(p,wait){$("ai-save").disabled=$("ai-test").disabled=true;status("wait",wait);
