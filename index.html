@@ -52,19 +52,19 @@ kbd{background:#000;border:1px solid var(--ln);padding:0 6px;border-radius:3px;f
 
 <h2 class="sec">Modes</h2><p>Each mode has its own home page. You can return here from any of them with the Home button.</p>
 <div class="modes">
-<article class="mode"><span class="kb">1</span><span class="ic" aria-hidden="true">🔎</span><span class="no">Mode 1</span><h3>Case Files</h3>
+<article class="mode"><span class="kb">1</span><span class="ic" aria-hidden="true">🔎</span><span class="no">Mode 1 CSM</span><h3>Case Files</h3>
 <p>Work a real industrial disaster like an investigator: search the rooms, question witnesses and piece the timeline together.</p>
 <ul><li>Searchable scenes and clue combining</li><li>Witness interrogation</li><li>Hints, difficulty levels and a final report</li></ul>
 <div class="tags"><span class="tag">Case study</span><span class="tag">3 difficulties</span></div>
 <a class="btn y" href="cases.html">Open Case Files</a></article>
 
-<article class="mode"><span class="kb">2</span><span class="ic" aria-hidden="true">🦺</span><span class="no">Mode 2</span><h3>Safety Manager</h3>
+<article class="mode"><span class="kb">2</span><span class="ic" aria-hidden="true">🦺</span><span class="no">Mode 2 SMM</span><h3>Safety Manager</h3>
 <p>Step into the role of Safety Manager Engineer and inspect four sites: terms, accident investigation, fire and mechanical safety.</p>
 <ul><li>4 interactive chapters, 108 items</li><li>Score and final report per chapter</li><li>Progress saved in this browser</li></ul>
 <div class="tags"><span class="tag">Chapters</span><span class="tag" id="sp">Progress: 0%</span></div>
 <a class="btn y" href="safety.html">Open Safety Manager</a></article>
 
-<article class="mode"><span class="kb">3</span><span class="ic" aria-hidden="true">🎓</span><span class="no">Mode 3</span><h3>The Prof</h3>
+<article class="mode"><span class="kb">3</span><span class="ic" aria-hidden="true">🎓</span><span class="no">Mode 3 CBM</span><h3>The Prof</h3>
 <p>Chat with the AI professor of Safety and Risk Management. Ask about any lecture topic, take the daily quiz and climb the leaderboard.</p>
 <ul><li>Ask questions in a lecture-hall chat</li><li>Daily quiz at 6:00 PM</li><li>Leaderboard tiers</li></ul>
 <div class="tags"><span class="tag">Chatbot</span><span class="tag">Daily quiz</span></div>
@@ -79,11 +79,11 @@ kbd{background:#000;border:1px solid var(--ln);padding:0 6px;border-radius:3px;f
 <script>
 /* TEAM: fill in role and photo for each person. photo = path to an image file (e.g. "team/yousef-s.jpg"), leave "" to show initials. */
 const TEAM=[
-{name:'Yousef Shamsaldeen',role:'Safety Manager Mode',photo:''},
-{name:'Mostafa Zidan',role:'Case Studies Mode',photo:''},
-{name:'Mohammed Nagy',role:'Safety Manager Mode',photo:''},
-{name:'Yousef Abdelmoneim',role:'Chat Bot Mode',photo:''},
-{name:'Yousef Elmohamady',role:'Case Studies Mode',photo:''}];
+{name:'Yousef Shamsaldeen',role:'SMM, CSM, CBM',photo:''},
+{name:'Mostafa Zidan',role:'CSM, CBM',photo:''},
+{name:'Mohammed Nagy',role:'SMM, CSM',photo:''},
+{name:'Yousef Abdelmoneim',role:'CSM, CBM',photo:''},
+{name:'Yousef Elmohamady',role:'CSM',photo:''}];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('team').innerHTML=TEAM.map(p=>{const ini=p.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 return`<article class="person"><div class="av ${p.photo?'has':''}">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}">`:ini}</div><h3>${esc(p.name)}</h3><span class="role">${esc(p.role)}</span></article>`}).join('');
