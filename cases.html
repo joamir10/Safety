@@ -2,17 +2,153 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CASE FILES</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono&display=swap">
-<link rel="stylesheet" href="style.css"></head>
+<style>:root{--bg:#16181a;--pn:#202428;--ln:#3a4046;--mut:#9aa1a6;--tx:#e8e6df;--red:#d63a2f;--ev:#f2b705;--grn:#2f9e5b;--blu:#7f93a6;box-sizing:border-box}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Barlow","Segoe UI",Arial,sans-serif}
+h1,h2,h3,.logo,.btn,.node b,.card b{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;line-height:1.15;font-weight:700}
+h2{font-size:30px}h3{font-size:22px;margin:0 0 10px}
+.px{background:var(--pn);margin:4px;box-shadow:-4px 0 0 #000,4px 0 0 #000,0 -4px 0 #000,0 4px 0 #000,inset 0 0 0 2px #2d3038}
+.mut{color:var(--mut);font-size:14px}.red{color:var(--red)}.doc,.term,.tag,.diag{font-family:'IBM Plex Mono',monospace}
+#top{display:flex;gap:12px;align-items:center;padding:8px 14px;background:var(--pn);border-bottom:4px solid #000;flex-wrap:wrap}
+.logo{font-size:26px;color:var(--ev)}#chap,#pp{font:700 18px "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--blu)}
+.pb{width:120px;height:10px;background:#000;border:2px solid #2d3038}.pb i{display:block;height:100%;width:0;background:var(--grn);transition:width .4s}
+#pips{display:flex;gap:4px;margin-left:auto}.pip{font:700 16px "Barlow Condensed","Arial Narrow",Arial,sans-serif;width:28px;height:28px;background:#000;color:var(--tx);border:2px solid var(--mut);cursor:pointer}
+.pip.on{border-color:var(--ev);color:var(--ev)}.pip:disabled{opacity:.3;cursor:not-allowed}
+.btn{font-size:17px;padding:10px 14px;background:var(--ev);color:#000;border:0;cursor:pointer;box-shadow:inset -3px -3px 0 #0004,inset 3px 3px 0 #fff3;margin:4px 4px 4px 0}
+.btn.g{background:#2d3038;color:var(--tx)}.btn.red{background:var(--red);color:#fff}.btn.sm{font-size:14px;padding:8px 10px}
+.btn:disabled{opacity:.35;cursor:not-allowed}.btn:hover:not(:disabled){filter:brightness(1.15)}button:focus-visible{outline:3px solid #fff}
+#game{position:relative;display:grid;grid-template-columns:1fr 300px;gap:12px;max-width:1180px;margin:0 auto;padding:14px;align-items:start}
+body[data-m=menu] #game{grid-template-columns:1fr}body[data-m=menu] #prof{display:none}
+#scene{min-height:60vh;animation:in .4s}@keyframes in{from{opacity:0}}
+#prof{padding:12px;position:sticky;top:10px}.pr{display:flex;gap:10px;align-items:center;font:700 18px "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--ev)}
+#pic svg{width:64px;height:64px;background:#000;border:2px solid var(--mut)}#pt{min-height:110px;margin:10px 0;cursor:pointer}
+#ph{color:var(--blu);font-size:14px;margin:0 0 6px}.pbtn{display:flex;flex-wrap:wrap}
+.art svg{display:block;width:100%;height:auto;image-rendering:pixelated}
+.hs{fill:rgba(217,180,91,.06);stroke:var(--ev);stroke-width:.5;stroke-dasharray:2 2;cursor:pointer}.hs:hover{fill:rgba(217,180,91,.3)}.hs.seen{stroke:var(--grn)}
+.hs.pulse,.card.pulse,.node.pulse,.opt.pulse{animation:pl .5s 4}@keyframes pl{50%{filter:brightness(2)}}
+.info{padding:12px 16px;min-height:96px}.info p{margin:6px 0 0}
+.room{display:grid;grid-template-columns:2fr 1fr;gap:12px}.board{padding:14px;background:#2a2118 repeating-linear-gradient(45deg,#0000 0 6px,#0001 6px 12px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:10px}
+.card{background:#e8e5dc;color:#111;padding:10px;cursor:pointer;transform:rotate(-1deg);border-bottom:4px solid #0006;display:flex;flex-direction:column;gap:4px}.card:nth-child(even){transform:rotate(1.2deg)}
+.card b{font-size:15px}.card small{font:11px 'IBM Plex Mono';color:#555}.card.disc small{color:#2c6b2c;font-weight:700}.card.sel{outline:4px solid var(--red)}.ico{font-size:26px}
+.term{padding:12px;color:var(--grn);font-size:13px;background:#0a0c0a}.term p{margin:3px 0}
+.tl{display:flex;gap:8px;overflow-x:auto;padding:6px 4px 12px}.node{flex:1 0 130px;background:var(--pn);color:var(--tx);border:3px solid var(--mut);padding:8px;text-align:left;cursor:pointer}
+.node b{font-size:15px;display:block;margin-top:4px}.node small{font:11px 'IBM Plex Mono';color:var(--blu)}.node.seen{border-color:var(--grn)}
+.diag{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:12px}.diag span{background:#000;border:2px solid var(--blu);padding:4px 8px}.diag i{color:var(--ev)}
+.qa,.sim,.rep{padding:16px}.opt{display:flex;gap:10px;align-items:flex-start;background:#000;border:3px solid #2d3038;padding:10px;margin:8px 0;cursor:pointer;width:100%;text-align:left;color:var(--tx);font:inherit}
+.opt:hover{border-color:var(--ev)}.opt.ok{border-color:var(--grn)}.opt.no{border-color:var(--red)}
+.note{padding:10px 14px;margin:12px 4px}.tag{color:var(--ev);font-size:12px}.doc{font-size:14px;background:#0a0c0a;padding:10px;border-left:4px solid var(--ev)}
+.good{color:var(--grn)}.bad{color:var(--red)}
+.menu h1{font-size:clamp(40px,8vw,76px);color:var(--ev);margin:10px 0 0}.menu p.s{color:var(--blu);margin:6px 0 20px}
+.mc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.mc .px{padding:14px}.mc .lock{opacity:.5}
+.intro{min-height:60vh;display:flex;flex-direction:column;justify-content:center;gap:10px;font:700 23px "Barlow Condensed","Arial Narrow",Arial,sans-serif;background:#000;padding:30px}
+.fx{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 23px "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-align:center}
+.fx.flash{background:#fff;opacity:1;animation:fo .9s forwards}@keyframes fo{to{opacity:1;background:#000}}.fx.dark{background:#000;opacity:1;pointer-events:all}
+.shake{animation:sh .1s 9}@keyframes sh{25%{transform:translate(6px,-4px)}75%{transform:translate(-6px,4px)}}
+#modal{position:fixed;inset:0;background:#000c;z-index:20;display:grid;place-items:center;padding:14px;overflow:auto}#modal[hidden]{display:none}.mbox{background:var(--pn);padding:20px;max-width:640px;width:100%;box-shadow:0 0 0 4px #000,0 0 0 6px var(--ev)}
+[class~=how]{padding:10px 14px;margin:4px 4px 12px;border-left:4px solid var(--ev)}.how b{font:700 15px "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--ev)}.how p{margin:6px 0 0;font-size:14px}
+.bk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bucket{padding:10px;min-height:140px}.bucket .card{transform:none;margin-bottom:8px}.node.sel{border-color:var(--red)}.node small{display:block}.opt.miss{border-color:var(--ev)}
+@media(max-width:900px){.bk{grid-template-columns:1fr}}
+@media(max-width:900px){#game{grid-template-columns:1fr}#prof{position:static;order:-1}.room{grid-template-columns:1fr}#pt{min-height:70px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.inv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;margin:12px 4px}.chip{font:12px 'IBM Plex Mono',monospace;background:#000;color:var(--tx);border:2px solid var(--mut);padding:4px 8px;cursor:pointer}.chip.sel{border-color:var(--red)}span.chip{cursor:default}
+
+.scn{position:relative;overflow:hidden}.scn:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0002 2px 3px)}
+.tip{position:absolute;display:none;background:#000;color:var(--ev);font:700 15px "Barlow Condensed","Arial Narrow",Arial,sans-serif;padding:6px 8px;pointer-events:none;z-index:5;border:2px solid var(--ev)}
+.hs2{fill:transparent;cursor:zoom-in}.hs2:hover{fill:rgba(217,180,91,.14);stroke:var(--ev);stroke-width:.5}.hs2.pulse{animation:hp .5s 4}@keyframes hp{50%{fill:rgba(217,180,91,.4)}}
+.bl{animation:bk 1.4s steps(1) infinite}@keyframes bk{50%{opacity:.15}}.fk{animation:fl 4s steps(1) infinite}@keyframes fl{92%{opacity:.4}95%{opacity:1}97%{opacity:.5}}.st{animation:sm 2.4s linear infinite}@keyframes sm{from{transform:translateY(0);opacity:.6}to{transform:translateY(-6px);opacity:0}}
+select{width:100%;margin:6px 0;padding:8px;background:#000;color:var(--tx);border:2px solid var(--mut);font:14px 'IBM Plex Mono',monospace}
+.wit{display:flex;gap:14px;align-items:center;margin-bottom:6px}.wit svg{width:84px;height:84px;background:#000;border:3px solid var(--mut);flex:none}.hearts{color:var(--red);font-size:22px;margin:0}
+.bub{background:#e8e5dc;color:#111;padding:12px 14px;margin:14px 0 14px 16px;position:relative;box-shadow:4px 4px 0 #000}.bub:before{content:'';position:absolute;left:-14px;top:14px;border:8px solid transparent;border-right-color:#e8e5dc}.bub p{margin:0 0 8px}.bub .good{color:#2c6b2c}.bub .mut{color:#555}
+
+/* ===== Phase 1: search scenes, keypad, interrogation, hints, mentor ===== */
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 4px;padding-bottom:4px}
+.tab{flex:1 0 auto;min-width:130px;text-align:left;background:var(--pn);color:var(--tx);border:3px solid var(--mut);padding:8px 10px;cursor:pointer;font:700 16px "Barlow Condensed","Arial Narrow",Arial,sans-serif;line-height:1.5}
+.tab small{display:block;margin-top:4px;font:12px 'IBM Plex Mono',monospace;color:var(--blu)}
+.tab.on{border-color:var(--ev);color:var(--ev)}.tab:hover{border-color:var(--ev)}
+.scn .art svg{max-height:62vh}
+.hs2{stroke:transparent;stroke-width:0}.hs2:hover,.hs2:focus{fill:rgba(217,180,91,.16);stroke:var(--ev);stroke-width:.6;outline:none}
+.hs2.done{cursor:help}.guide .hs2:not(.done){stroke:rgba(217,180,91,.55);stroke-width:.5;stroke-dasharray:2 2}
+.hs2.pulse{animation:hp .5s 4}
+.dust rect{animation:dr 8s linear infinite;opacity:0}@keyframes dr{0%{transform:translate(0,0);opacity:0}20%{opacity:.55}100%{transform:translate(12px,34px);opacity:0}}
+.nd{transform-box:fill-box;transform-origin:50% 100%;animation:nd 3s ease-in-out infinite alternate}@keyframes nd{from{transform:rotate(-32deg)}to{transform:rotate(28deg)}}
+.inv .inh{flex-basis:100%;margin:4px 0 0;font-size:13px}
+.chip{min-height:30px}.chip:hover{border-color:var(--ev)}
+#toast{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(92vw,520px)}
+.toast{background:#000;border:3px solid var(--ev);color:var(--tx);padding:8px 12px;font:13px 'IBM Plex Mono',monospace;box-shadow:4px 4px 0 #000;animation:ti .35s}.toast b{font:700 16px "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--ev);margin-right:6px}
+@keyframes ti{from{transform:translateY(-14px);opacity:0}}
+.stampfx{position:fixed;left:50%;top:42%;z-index:45;transform:translate(-50%,-50%) rotate(-7deg);font:700 clamp(28px,7vw,48px) "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--red);border:5px solid var(--red);padding:12px 18px;background:#000c;pointer-events:none;animation:sp 1.2s forwards}
+.stampfx.good{color:var(--grn);border-color:var(--grn)}
+@keyframes sp{0%{transform:translate(-50%,-50%) rotate(-7deg) scale(2.6);opacity:0}18%{transform:translate(-50%,-50%) rotate(-7deg) scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+.lcd{font:32px/1 'IBM Plex Mono',monospace;letter-spacing:.3em;text-align:center;background:#0a0c0a;color:var(--grn);border:3px solid #2d3038;padding:14px;margin:10px 0}.lcd.deny{color:var(--red);border-color:var(--red);animation:sh .1s 4}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.kp .btn{margin:0;min-height:44px}
+#kc{margin:6px 0}#kd{margin:6px 0;min-height:40px}
+.mbox{outline:none;max-height:92vh;overflow:auto}
+.mbox .opt{margin:6px 0;font:15px/1.4 "Barlow","Segoe UI",Arial,sans-serif}.mbox .opt small{color:var(--mut);font-size:13px}
+.sub{margin:16px 0 6px;color:var(--ev)}
+.bub.hit{box-shadow:4px 4px 0 var(--grn)}
+.ask{margin:6px 0;padding:8px 10px;border-left:4px solid var(--blu);background:#0a0c0a}.ask p{margin:4px 0 0;color:var(--tx)}.ask.shut{border-color:var(--red);color:var(--mut)}.ask.done{border-color:var(--grn)}
+button.ask{border-color:var(--blu)}
+.hearts{letter-spacing:.15em}.wit h3{margin:0}
+.diff{display:flex;flex-wrap:wrap;margin:8px 0 0}.diff .btn[aria-pressed=true]{outline:2px solid #fff}
+#prof.col #pt,#prof.col #ph,#prof.col .pbtn{display:none}#prof.col{padding:8px 12px}
+#bx{margin-left:auto}
+.mbox:focus-visible,.tab:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid #fff}
+@media(pointer:coarse){.btn{min-height:44px}.btn.sm{min-height:40px}.chip{min-height:40px;padding:8px 10px}.pip{width:36px;height:36px}.tab{min-height:48px}}
+@media(max-width:520px){.scn .art svg{max-height:none}.lcd{font-size:26px}}
+#scene,#prof,#game>*{min-width:0}.tabs{max-width:100%}
+
+/* ===== Safety Manager theme: hazard stripes, charcoal panels, yellow accents ===== */
+h1,h2,h3,.logo,.btn,.card b,.node b,.tab,.how b,.toast b,#chap,#pp{text-transform:uppercase;letter-spacing:.4px}
+.px{box-shadow:none;border:1px solid var(--ln);border-top:4px solid var(--ev)}
+.btn{box-shadow:none;border-radius:3px}
+.btn.g{background:var(--pn);color:var(--tx);border:1px solid var(--ln)}.btn.g:hover:not(:disabled){border-color:var(--ev);filter:none}
+.mbox{box-shadow:none;border:1px solid var(--ev);border-radius:3px}
+.pb{border:1px solid var(--ln)}
+#top{position:relative;padding-top:18px;border-bottom:1px solid var(--ln)}
+#top:before{content:'';position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(-45deg,var(--ev) 0 14px,#111 14px 28px);background-size:40px 40px;animation:mv 2s linear infinite}
+@keyframes mv{to{background-position:40px 0}}
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+
+a.btn{text-decoration:none;display:inline-block}
+</style></head>
 <body data-m="menu">
 <canvas id="bgfx" aria-hidden="true"></canvas>
-<header id="top"><b class="logo">CASE FILES</b><span id="chap"></span><div class="pb"><i id="pf"></i></div><span id="pp"></span><nav id="pips"></nav><a class="btn sm g" id="home" href="index.html" title="Back to the Hub">&#8962; HOME</a><button class="btn sm g" id="bgb" type="button" aria-label="Toggle background effect">FX: ON</button><button class="btn sm g" id="snd" title="Sound" aria-label="Toggle sound">🔇</button><button class="btn sm g" id="mn">MENU</button></header>
-<main id="game">
- <section id="scene"></section>
- <aside id="prof" class="px"><div class="pr"><div id="pic"></div><b>PROF.</b><button class="btn sm g" id="bx" aria-label="Collapse mentor panel" aria-expanded="true">▾</button></div><p id="pt"></p><p id="ph"></p>
-  <div class="pbtn"><button class="btn sm" id="bc">CONTINUE</button><button class="btn sm g" id="bh">HINT</button><button class="btn sm g" id="bi">INVESTIGATE</button><button class="btn sm g" id="bm" aria-pressed="true">MENTOR: ON</button></div></aside>
- <div id="fx" class="fx"></div>
-</main>
-<div id="modal" hidden></div>
-<div id="toast" aria-live="polite"></div>
-<script src="core.js"></script><script src="data.js"></script><script src="art.js"></script><script src="game.js"></script><script src="bg.js"></script>
+<header id="top"><b class="logo">CASE FILES</b><a class="btn sm g" id="home" href="index.html" title="Back to Home" style="margin-left:auto;text-decoration:none;display:inline-block">&#8962; HOME</a><button class="btn sm g" id="fxb" type="button" aria-label="Toggle background effect">Background: On</button></header>
+<main id="game"><section id="scene"><div class="menu"><h1>CASE FILES</h1><p class="s">Uncover the failures. Understand the risks. Change the outcome.</p><div class="mc"><div class="px" data-f="cher.html"><div class="mut">CASE 001</div><h3>CHERNOBYL</h3><p>The night everything went wrong</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="cher.html?d=investigator">OPEN CASE</a></div><div class="px" data-f="tianjin.html"><div class="mut">CASE 002</div><h3>TIANJIN</h3><p>A warehouse full of unknowns</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="tianjin.html?d=investigator">OPEN CASE</a></div><div class="px" data-f="valdez.html"><div class="mut">CASE 003</div><h3>EXXON VALDEZ</h3><p>A tanker, a reef, and a system that failed</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="valdez.html?d=investigator">OPEN CASE</a></div><div class="px" data-f="piper.html"><div class="mut">CASE 004</div><h3>PIPER ALPHA</h3><p>Oil platform explosion</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="piper.html?d=investigator">OPEN CASE</a></div><div class="px" data-f="challenger.html"><div class="mut">CASE 005</div><h3>CHALLENGER</h3><p>Space Shuttle Challenger disaster</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="challenger.html?d=investigator">OPEN CASE</a></div><div class="px" data-f="columbia.html"><div class="mut">CASE 006</div><h3>COLUMBIA</h3><p>Space Shuttle Columbia disaster</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="columbia.html?d=investigator">OPEN CASE</a></div><div class="px" data-f="Beirut.html"><div class="mut">CASE 007</div><h3>BEIRUT</h3><p>Port explosion</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="Beirut.html?d=investigator">OPEN CASE</a></div><div class="px" data-f="fuku.html"><div class="mut">CASE 008</div><h3>FUKUSHIMA</h3><p>Fukushima Daiichi nuclear disaster</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="fuku.html?d=investigator">OPEN CASE</a></div><div class="px" data-f="alcoa.html"><div class="mut">CASE 009</div><h3>ALCOA VANCOUVER</h3><p>Safety case study</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="alcoa.html?d=investigator">OPEN CASE</a></div><div class="px" data-f="hudson.html"><div class="mut">CASE 010</div><h3>MIRACLE ON THE HUDSON</h3><p>US Airways Flight 1549</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="hudson.html?d=investigator">OPEN CASE</a></div><div class="px" data-f="bho.html"><div class="mut">CASE 011</div><h3>BHOPAL</h3><p>Bhopal gas tragedy</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="bho.html?d=investigator">OPEN CASE</a></div><div class="px" data-f="suger.html"><div class="mut">CASE 012</div><h3>IMPERIAL SUGAR</h3><p>Refinery explosion</p><div class="diff" role="group" aria-label="Difficulty"><button class="btn sm g" data-d="rookie" aria-pressed="false">ROOKIE</button><button class="btn sm " data-d="investigator" aria-pressed="true">INVESTIGATOR</button><button class="btn sm g" data-d="chief" aria-pressed="false">CHIEF</button></div><p class="mut dd"></p><a class="btn op" href="suger.html?d=investigator">OPEN CASE</a></div></div></div></section></main>
+<script>
+/* Shared interactive background (dot grid, sparks, click bursts) for the portal and The Prof.
+   Needs <canvas id="bgfx"> and an optional <button id="fxb">. Preference is shared with the Safety Manager mode (key sm_fx). */
+(function(){const cv=document.getElementById('bgfx'),btn=document.getElementById('fxb');if(!cv)return;
+const x=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let w,h,d,on=true,M={x:-999,y:-999,a:0},S=[],raf=0;
+try{on=localStorage.getItem('sm_fx')!='0'&&!rm}catch(e){on=!rm}
+const GAP=44,mk=(px,py,burst)=>{const a=burst?Math.random()*6.283:-1.57+(Math.random()-.5)*.8,v=burst?1.5+Math.random()*4:.3+Math.random()*.7;return{x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:burst?1:2+Math.random(),b:burst,c:Math.random()<.7?'242,183,5':'255,122,26'}};
+function size(){d=Math.min(2,devicePixelRatio||1);w=innerWidth;h=innerHeight;cv.width=w*d;cv.height=h*d;x.setTransform(d,0,0,d,0,0)}
+function seed(){S=S.filter(p=>p.b);for(let i=0;i<Math.round(w*h/26000);i++){const p=mk(Math.random()*w,Math.random()*h,false);p.l=Math.random()*3;S.push(p)}}
+function frame(t){x.clearRect(0,0,w,h);M.a*=.96;
+for(let gx=GAP/2;gx<w;gx+=GAP)for(let gy=GAP/2;gy<h;gy+=GAP){const dx=gx-M.x,dy=gy-M.y,dd=Math.hypot(dx,dy),n=dd<170?1-dd/170:0,o=dd>0&&dd<170?n*9:0,px=gx+dx/dd*o||gx,py=gy+dy/dd*o||gy;
+x.fillStyle=n?`rgba(242,183,5,${.18+n*.8})`:'rgba(154,161,166,.16)';x.beginPath();x.arc(px,py,1.3+n*2.4,0,7);x.fill()}
+const sweep=(t*.03)%(w+400)-200;x.fillStyle='rgba(242,183,5,.035)';x.beginPath();x.moveTo(sweep,0);x.lineTo(sweep+90,0);x.lineTo(sweep-50,h);x.lineTo(sweep-140,h);x.fill();
+for(let i=S.length-1;i>=0;i--){const p=S[i],dx=p.x-M.x,dy=p.y-M.y,dd=Math.hypot(dx,dy);if(dd<130&&dd>0){p.vx+=dx/dd*.12;p.vy+=dy/dd*.12}
+if(p.b)p.vy+=.08;p.vx*=p.b?.985:.995;p.vy*=p.b?.985:.995;p.x+=p.vx;p.y+=p.vy;p.l-=p.b?.018:.003;
+if(p.l<=0||p.y<-20||p.x<-20||p.x>w+20||p.y>h+20){if(p.b){S.splice(i,1)}else Object.assign(p,mk(Math.random()*w,h+10,false));continue}
+const al=Math.min(1,p.l);x.strokeStyle=`rgba(${p.c},${al*.8})`;x.lineWidth=p.b?2:1.4;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*4,p.y-p.vy*4);x.stroke()}
+if(M.a>.02){const g=x.createRadialGradient(M.x,M.y,0,M.x,M.y,200);g.addColorStop(0,`rgba(242,183,5,${.1*M.a})`);g.addColorStop(1,'rgba(242,183,5,0)');x.fillStyle=g;x.fillRect(M.x-200,M.y-200,400,400)}
+raf=on&&!document.hidden?requestAnimationFrame(frame):0}
+function run(){cancelAnimationFrame(raf);if(on){raf=requestAnimationFrame(frame)}else x.clearRect(0,0,w,h);if(btn)btn.textContent='Background: '+(on?'On':'Off')}
+addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY;M.a=1});
+addEventListener('pointerdown',e=>{if(!on||e.target.closest('a,button,input,summary,nav,.stage,.panel,.card,.top,.hero,.mode,.team,.person'))return;for(let i=0;i<26;i++)S.push(mk(e.clientX,e.clientY,true))});
+addEventListener('resize',()=>{size();seed()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on&&!raf)run()});
+if(btn)btn.onclick=()=>{on=!on;try{localStorage.setItem('sm_fx',on?'1':'0')}catch(e){}run()};
+size();seed();run()})();
+
+</script>
+<script>
+const DD={rookie:'More guidance and no false leads. 5 hint tokens. 4 trust hearts.',investigator:'The standard case. Some false leads. 3 hint tokens. 3 trust hearts.',chief:'More false leads. 2 hint tokens. 2 trust hearts.'};
+document.querySelectorAll('.mc .px').forEach(card=>{
+ const set=d=>{card.querySelectorAll('[data-d]').forEach(b=>{const on=b.dataset.d===d;b.classList.toggle('g',!on);b.setAttribute('aria-pressed',on)});
+  card.querySelector('.dd').textContent=DD[d]+' Difficulty is fixed once the case starts.';
+  card.querySelector('.op').href=card.dataset.f+'?d='+d};
+ card.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>set(b.dataset.d));set('investigator')});
+</script>
 </body></html>
