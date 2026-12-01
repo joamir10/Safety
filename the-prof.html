@@ -327,7 +327,7 @@ var SYS="You are The Prof, a professor teaching the university course Safety and
 "FORMAT RULES (the answer is shown on a classroom board that only understands plain text): "+
 "use short paragraphs separated by a blank line; start a section title with # ; write list items on their own lines starting with - ; "+
 "put an important formula alone on its own line wrapped in backticks, for example `P = 1 − e^(−λt)`; "+
-"never use bold, italics, asterisks, tables or code blocks. Keep answers focused and not longer than needed. "+
+"never use bold, italics, asterisks, tables or code blocks. Keep answers focused and concise (usually under 200 words unless a calculation needs more). "+
 "If you are not sure about something, say so instead of guessing.";
 
 function getKey(){try{var k=localStorage.getItem(STORE);if(k)return k}catch(e){}return DEFAULT_KEY}
@@ -355,12 +355,13 @@ function explain(e){
 /* One call to the Gemini API. The key goes in the x-goog-api-key header (required for new "AQ." keys).
    If a model name is not available for this project, the next one is tried automatically. */
 var GM=["gemini-flash-latest","gemini-3.8-flash","gemini-3.7-flash","gemini-3.6-flash","gemini-2.5-flash","gemini-2.0-flash"];
+var GOOD=null; /* remember the model that worked so later questions skip failed ones */
 function gen(contents,key){
- var i=0,noThink=false,errs=[],st=null,tried=0;
- function body(m){var g={temperature:.4,maxOutputTokens:1500};
-  if(!noThink&&/2\.5/.test(m))g.thinkingConfig={thinkingBudget:0};
+ var i=GOOD!==null?GOOD:0,noThink=false,errs=[],st=null,tried=0,retry=0;
+ function body(m){var g={temperature:.4,maxOutputTokens:1200};
+  if(!noThink&&!/2\.0/.test(m))g.thinkingConfig={thinkingBudget:0};
   return JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:contents,generationConfig:g})}
- function fail(){var er=new Error(errs.slice(0,2).join(" | "));er.status=st;throw er}
+ function fail(){var er=new Error(errs.slice(0,5).join(" | "));er.status=st;throw er}
  function vertex(){ /* last resort: Vertex AI express-mode keys */
   return fetch("https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(key),
    {method:"POST",headers:{"Content-Type":"application/json"},body:body("gemini-2.5-flash")})
@@ -373,12 +374,14 @@ function gen(contents,key){
    if(!r.ok){var msg=(j.error&&j.error.message)||"";
     if(r.status===400&&/think/i.test(msg)&&!noThink){noThink=true;return go()}
     if(st===null)st=r.status;errs.push(m+" → "+r.status+(msg?": "+msg:""));
-    if(r.status===429)fail();
+    /* 429: quota is per model, so fall through to the next model instead of stopping */
+    if(r.status>=500&&retry<2){retry++;return new Promise(function(ok){setTimeout(ok,900*retry)}).then(go)} /* overloaded: wait and retry same model */
+    retry=0;
     if(i<GM.length-1){i++;return go()}
     return vertex()}
    var c=j.candidates&&j.candidates[0],txt=c&&c.content&&c.content.parts?c.content.parts.map(function(p){return p.text||""}).join("").trim():"";
    if(!txt){var er2=new Error(j.promptFeedback&&j.promptFeedback.blockReason?"The question was blocked by Google's safety filter.":"Gemini returned an empty answer.");er2.status=0;throw er2}
-   return txt})},function(e){if(e&&e.name==="TypeError"){var er=new Error("network/CORS error");er.status=-1;throw er}throw e})}
+   GOOD=i;return txt})},function(e){if(e&&e.name==="TypeError"){var er=new Error("network/CORS error");er.status=-1;throw er}throw e})}
  return go()}
 
 function run(p,wait){$("ai-save").disabled=$("ai-test").disabled=true;status("wait",wait);
