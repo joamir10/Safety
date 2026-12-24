@@ -1,4 +1,37 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<script data-video-intro>
+(function(){
+var SRC="vid/alcoa.mp4",W=window,D=document,H=D.documentElement,held=true,q={},n=1e9,real={};
+var N={t:W.setTimeout,i:W.setInterval,r:W.requestAnimationFrame},C={t:W.clearTimeout,i:W.clearInterval,r:W.cancelAnimationFrame};
+var names={t:["setTimeout","clearTimeout"],i:["setInterval","clearInterval"],r:["requestAnimationFrame","cancelAnimationFrame"]};
+/* hold the page's timers and animation loops until the intro is over */
+Object.keys(names).forEach(function(k){
+ W[names[k][0]]=function(){var a=[].slice.call(arguments);if(!held)return N[k].apply(W,a);q[++n]=[k,a];return n};
+ W[names[k][1]]=function(id){if(q[id]){delete q[id];return}C[k].call(W,id in real?real[id]:id)};
+});
+var play=HTMLMediaElement.prototype.play,waiting=[];
+HTMLMediaElement.prototype.play=function(){var m=this;if(!held||m.id==="viv")return play.call(m);return new Promise(function(ok,no){waiting.push(function(){play.call(m).then(ok,no)})})};
+function block(e){if(!held)return;e.stopImmediatePropagation();if(e.type==="keydown"&&e.key==="Escape")done()}
+["keydown","keyup","keypress"].forEach(function(t){W.addEventListener(t,block,true)});
+var css=D.createElement("style");
+css.textContent="html.vi-on *:not(#vi):not(#vi *){animation-play-state:paused!important}#vi{position:fixed;inset:0;z-index:2147483647;background:#000;transition:opacity .5s}#viv{width:100%;height:100%;object-fit:contain}#vi div{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}#vi button{font:600 16px system-ui,sans-serif;color:#fff;background:#000b;border:1px solid #fff9;border-radius:6px;padding:10px 18px;cursor:pointer}";
+H.appendChild(css);H.classList.add("vi-on");
+var box=D.createElement("div");box.id="vi";
+box.innerHTML='<video id="viv" playsinline preload="auto"></video><div><button type="button" id="vis" hidden>Sound on</button><button type="button" id="vik">Skip</button></div>';
+H.appendChild(box);
+var v=box.querySelector("video"),s=box.querySelector("#vis"),guard;
+function done(){if(!held)return;held=false;C.t.call(W,guard);v.pause();v.removeAttribute("src");v.load();H.classList.remove("vi-on");box.style.opacity=0;box.style.pointerEvents="none";N.t.call(W,function(){box.remove()},500);
+ Object.keys(q).forEach(function(id){var j=q[id];if(!j)return;delete q[id];real[id]=N[j[0]].apply(W,j[1])});
+ waiting.forEach(function(f){f()});waiting=[]}
+box.querySelector("#vik").onclick=done;
+s.onclick=function(){v.muted=false;s.hidden=true;v.play()};
+v.onended=done;v.onerror=done;v.onplaying=function(){C.t.call(W,guard)};
+guard=N.t.call(W,done,10000);
+v.src=SRC;
+v.play().catch(function(e){if(!held||e.name!=="NotAllowedError")return;v.muted=true;s.hidden=false;v.play().catch(function(){C.t.call(W,guard);s.textContent="Play intro";s.onclick=function(){s.hidden=true;v.muted=false;v.play()}})});
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Alcoa Vancouver – The Safety Decision Challenge</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
