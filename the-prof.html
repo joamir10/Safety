@@ -322,7 +322,7 @@ window.setBoard=function(d){Object.keys(d).forEach(function(k){var e=document.qu
 <script>
 /* ===== Gemini: runs directly in the browser (no server needed). A default key is built in. ===== */
 (function(){
-var DEFAULT_KEY="AQ.Ab8RN6Le9ZxiLK7JDfMO45urqSIUF-NZUvJSL-BV_j6qTfbEhQ";
+var DEFAULT_KEY="AQ.Ab8RN6Lt57nw89iJFLBOiodnlSTyvDMLBhmPGjVX4FHhjwDJSA";
 var MODELS=["gemini-2.5-flash","gemini-flash-latest","gemini-2.0-flash"];
 var URL_BASE="https://generativelanguage.googleapis.com/v1beta/models/";
 var STORE="prof-gemini-key";
@@ -361,9 +361,11 @@ function explain(e){
    The fastest model goes first; the others are used only if it fails. */
 var GM=["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-flash-latest"];
 var GOOD=0;
+/* Some keys belong to Vertex AI (express mode) instead of AI Studio; switch if AI Studio refuses the key */
+var VX=false,VX_BASE="https://aiplatform.googleapis.com/v1/publishers/google/models/";
 function fail(msg,status){var e=new Error(msg);e.status=status;return e}
 async function gen(contents,key,onPart){
- var errs=[],st=null;
+ var errs=[],st=null,refused=null;
  for(var n=0;n<GM.length;n++){
   var i=(GOOD+n)%GM.length,m=GM[i],think=true,text="",blocked=false;
   while(true){
@@ -371,14 +373,16 @@ async function gen(contents,key,onPart){
    try{
     var g={maxOutputTokens:1200};
     if(think)g.thinkingConfig={thinkingLevel:"minimal"};
-    var r=await fetch(URL_BASE+m+":streamGenerateContent?alt=sse",{method:"POST",signal:ctl.signal,
-     headers:{"Content-Type":"application/json","x-goog-api-key":key},
+    var r=await fetch((VX?VX_BASE:URL_BASE)+m+":streamGenerateContent?alt=sse"+(VX?"&key="+encodeURIComponent(key):""),{method:"POST",signal:ctl.signal,
+     headers:VX?{"Content-Type":"application/json"}:{"Content-Type":"application/json","x-goog-api-key":key},
      body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:contents,generationConfig:g})});
     if(!r.ok){
      var j=await r.json().catch(function(){return{}}),msg=(j.error&&j.error.message)||"";
      if(r.status===400&&think&&/think/i.test(msg)){think=false;continue}
      if(st===null)st=r.status;errs.push(m+" → "+r.status+(msg?": "+msg:""));
-     if(r.status===401||r.status===403||/api.?key/i.test(msg))throw fail(msg,r.status);
+     if(r.status===401||r.status===403||/api.?key/i.test(msg)){
+      if(refused)throw refused;
+      refused=fail(msg,r.status);VX=!VX;continue}
      break}
     var rd=r.body.getReader(),dec=new TextDecoder(),buf="";
     while(true){
@@ -403,7 +407,7 @@ async function gen(contents,key,onPart){
    }finally{clearTimeout(timer)}
   }
  }
- throw fail(errs.join(" | "),st)}
+ throw refused||fail(errs.join(" | "),st)}
 
 function run(p,wait){$("ai-save").disabled=$("ai-test").disabled=true;status("wait",wait);
  return p.then(function(r){$("ai-save").disabled=$("ai-test").disabled=false;return r},function(e){$("ai-save").disabled=$("ai-test").disabled=false;var x=explain(e);status("failed",x.m,x.d)})}
